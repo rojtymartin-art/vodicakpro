@@ -101,17 +101,33 @@ export function renderLightSvg(id) {
 }
 
 const START_POS = {
-  north: { x: 165, y: 66, rot: 180 },
-  south: { x: 235, y: 334, rot: 0 },
-  east: { x: 334, y: 165, rot: 270 },
-  west: { x: 66, y: 235, rot: 90 }
+  north: { x: 162, y: 66, rot: 180 },
+  south: { x: 238, y: 334, rot: 0 },
+  east: { x: 334, y: 162, rot: 270 },
+  west: { x: 66, y: 238, rot: 90 },
+  'south-tram': { x: 200, y: 334, rot: 0 }
 };
 const EXIT_POS = {
-  north: { x: 235, y: -40 },
-  south: { x: 165, y: 440 },
-  east: { x: 440, y: 235 },
-  west: { x: -40, y: 165 }
+  north: { x: 238, y: -45 },
+  south: { x: 162, y: 445 },
+  east: { x: 445, y: 238 },
+  west: { x: -45, y: 162 },
+  'north-tram': { x: 200, y: -55 }
 };
+
+function renderMiniTrafficLight(color, x, y) {
+  const red = color === 'red' ? '#ef4444' : '#291518';
+  const amber = color === 'amber' ? '#f59e0b' : '#292112';
+  const green = color === 'green' ? '#10b981' : '#10261e';
+  const glowR = color === 'red' ? 'filter:drop-shadow(0 0 5px #ef4444);' : '';
+  const glowG = color === 'green' ? 'filter:drop-shadow(0 0 5px #10b981);' : '';
+  return `<g transform="translate(${x},${y})">
+    <rect x="-8" y="-20" width="16" height="40" rx="5" fill="#090b10" stroke="#64748b" stroke-width="1.5"/>
+    <circle cx="0" cy="-11" r="4.2" fill="${red}" style="${glowR}"/>
+    <circle cx="0" cy="0" r="4.2" fill="${amber}"/>
+    <circle cx="0" cy="11" r="4.2" fill="${green}" style="${glowG}"/>
+  </g>`;
+}
 
 function renderMiniSign(type, x, y) {
   if (type === 'main') {
@@ -138,6 +154,22 @@ export function renderIntersectionSvg(scene, passedIds = []) {
     ? `<path d="M235 395 L235 235 L395 235" fill="none" stroke="rgba(250,204,21,0.22)" stroke-width="56" stroke-linecap="round"/>`
     : '';
 
+  const tramMarkup = scene.tramTrack === 'vertical'
+    ? `<rect x="186" y="0" width="28" height="400" fill="#1f2735"/>
+       <line x1="193" y1="0" x2="193" y2="400" stroke="#94a3b8" stroke-width="2.5"/>
+       <line x1="207" y1="0" x2="207" y2="400" stroke="#94a3b8" stroke-width="2.5"/>`
+    : '';
+
+  const tlCoords = {
+    south: [306, 294],
+    north: [94, 106],
+    east: [294, 94],
+    west: [106, 306]
+  };
+  const lightsMarkup = scene.trafficLights
+    ? Object.entries(scene.trafficLights).map(([pos, col]) => renderMiniTrafficLight(col, tlCoords[pos][0], tlCoords[pos][1])).join('')
+    : '';
+
   const carsMarkup = scene.cars.map((car) => {
     const start = START_POS[car.from];
     const exit = EXIT_POS[car.to];
@@ -152,14 +184,21 @@ export function renderIntersectionSvg(scene, passedIds = []) {
     return `
       <g class="int-car ${passed ? 'passed' : ''}" data-car-id="${car.id}" style="transform: translate(${tx}px, ${ty}px);">
         <g transform="rotate(${start.rot})">
-          <rect x="-17" y="-26" width="34" height="52" rx="9" fill="${car.color}" stroke="#ffffff" stroke-width="2"/>
-          <rect x="-12" y="-13" width="24" height="12" rx="3" fill="rgba(15,23,42,0.72)"/>
-          <rect x="-11" y="7" width="22" height="9" rx="2" fill="rgba(15,23,42,0.5)"/>
-          <rect x="-13" y="-25" width="7" height="3" rx="1" fill="#fef08a"/>
-          <rect x="6" y="-25" width="7" height="3" rx="1" fill="#fef08a"/>
-          ${blinker}
+          ${car.type === 'tram'
+            ? `<rect x="-12" y="-36" width="24" height="72" rx="5" fill="${car.color}" stroke="#0f172a" stroke-width="2"/>
+               <rect x="-8" y="-30" width="16" height="9" rx="2" fill="#0f172a"/>
+               <rect x="-8" y="21" width="16" height="9" rx="2" fill="#0f172a"/>
+               <line x1="-10" y1="0" x2="10" y2="0" stroke="#0f172a" stroke-width="2"/>
+               <circle cx="0" cy="-14" r="3" fill="#0f172a"/>`
+            : `<rect x="-17" y="-26" width="34" height="52" rx="9" fill="${car.color}" stroke="#ffffff" stroke-width="2"/>
+               <rect x="-12" y="-13" width="24" height="12" rx="3" fill="rgba(15,23,42,0.72)"/>
+               <rect x="-11" y="7" width="22" height="9" rx="2" fill="rgba(15,23,42,0.5)"/>
+               <rect x="-13" y="-25" width="7" height="3" rx="1" fill="#fef08a"/>
+               <rect x="6" y="-25" width="7" height="3" rx="1" fill="#fef08a"/>
+               ${blinker}`
+          }
         </g>
-        <circle cx="0" cy="0" r="11" fill="#090b10" fill-opacity="0.88"/>
+        <circle cx="0" cy="0" r="11" fill="#090b10" fill-opacity="0.9"/>
         <text x="0" y="4.5" text-anchor="middle" fill="#fff" font-size="13" font-weight="800" font-family="Inter,sans-serif">${car.id}</text>
       </g>`;
   }).join('');
@@ -176,9 +215,9 @@ export function renderIntersectionSvg(scene, passedIds = []) {
       <rect x="130" y="0" width="140" height="400" fill="#27303f"/>
       <rect x="0" y="130" width="400" height="140" fill="#27303f"/>
       ${bendMarkup}
+      ${tramMarkup}
       <!-- Čiary -->
-      <line x1="200" y1="0" x2="200" y2="122" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="10 10"/>
-      <line x1="200" y1="278" x2="200" y2="400" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="10 10"/>
+      ${scene.tramTrack === 'vertical' ? '' : '<line x1="200" y1="0" x2="200" y2="122" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="10 10"/><line x1="200" y1="278" x2="200" y2="400" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="10 10"/>'}
       <line x1="0" y1="200" x2="122" y2="200" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="10 10"/>
       <line x1="278" y1="200" x2="400" y2="200" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="10 10"/>
       <!-- Stop čiary -->
@@ -187,6 +226,7 @@ export function renderIntersectionSvg(scene, passedIds = []) {
       <line x1="274" y1="134" x2="274" y2="196" stroke="#ffffff" stroke-width="4"/>
       <line x1="126" y1="204" x2="126" y2="266" stroke="#ffffff" stroke-width="4"/>
       ${signsMarkup}
+      ${lightsMarkup}
       ${carsMarkup}
     </svg>`;
 }
@@ -201,5 +241,74 @@ export function renderTramSvg(lights = []) {
       <circle cx="50" cy="28" r="10" fill="${on('tm')}" style="${glow('tm')}"/>
       <circle cx="74" cy="28" r="10" fill="${on('tr')}" style="${glow('tr')}"/>
       <circle cx="50" cy="58" r="10" fill="${on('bm')}" style="${glow('bm')}"/>
+    </svg>`;
+}
+
+export function renderPoliceSvg(id) {
+  const cap = '#1e3a8a';
+  const vest = '#a3e635';
+  const uniform = '#1e293b';
+  const skin = '#fed7aa';
+
+  if (id === 'pol-side') {
+    return `
+      <svg viewBox="0 0 120 110" width="112" height="102" aria-hidden="true">
+        <rect width="120" height="110" rx="14" fill="#0f172a"/>
+        <!-- Zelená šípka voľno -->
+        <path d="M14 55 H36 M29 48 L36 55 L29 62" stroke="#10b981" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M84 55 H106 M99 48 L106 55 L99 62" stroke="#10b981" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <!-- Policajt bokom -->
+        <circle cx="60" cy="28" r="9" fill="${skin}"/>
+        <path d="M51 24 Q60 14 70 23 L66 26 L51 26 Z" fill="${cap}"/>
+        <rect x="64" y="23" width="8" height="2.8" rx="1" fill="#0f172a"/>
+        <rect x="52" y="38" width="16" height="30" rx="5" fill="${vest}"/>
+        <rect x="52" y="50" width="16" height="3.5" fill="#e2e8f0"/>
+        <rect x="52" y="58" width="16" height="3.5" fill="#e2e8f0"/>
+        <!-- Upažená ruka v smere pohľadu / pozdĺž tela -->
+        <rect x="56" y="40" width="8" height="22" rx="4" fill="${uniform}" stroke="#94a3b8" stroke-width="1"/>
+        <rect x="54" y="68" width="12" height="26" rx="4" fill="${uniform}"/>
+      </svg>`;
+  }
+  if (id === 'pol-stop') {
+    return `
+      <svg viewBox="0 0 120 110" width="112" height="102" aria-hidden="true">
+        <rect width="120" height="110" rx="14" fill="#0f172a"/>
+        <!-- Červený kruh / stop -->
+        <circle cx="60" cy="55" r="44" fill="none" stroke="rgba(239,68,68,0.28)" stroke-width="3"/>
+        <!-- Policajt čelom s upaženými rukami -->
+        <circle cx="60" cy="28" r="9" fill="${skin}"/>
+        <path d="M49 23 Q60 14 71 23 L69 26 L51 26 Z" fill="${cap}"/>
+        <rect x="46" y="38" width="28" height="30" rx="6" fill="${vest}"/>
+        <rect x="46" y="50" width="28" height="3.5" fill="#e2e8f0"/>
+        <rect x="46" y="58" width="28" height="3.5" fill="#e2e8f0"/>
+        <!-- Upažené ruky -->
+        <rect x="18" y="40" width="28" height="9" rx="4.5" fill="${uniform}"/>
+        <rect x="74" y="40" width="28" height="9" rx="4.5" fill="${uniform}"/>
+        <circle cx="17" cy="44.5" r="4" fill="${skin}"/>
+        <circle cx="103" cy="44.5" r="4" fill="${skin}"/>
+        <!-- Nohy -->
+        <rect x="49" y="68" width="9" height="26" rx="3.5" fill="${uniform}"/>
+        <rect x="62" y="68" width="9" height="26" rx="3.5" fill="${uniform}"/>
+      </svg>`;
+  }
+  return `
+    <svg viewBox="0 0 120 110" width="112" height="102" aria-hidden="true">
+      <rect width="120" height="110" rx="14" fill="#0f172a"/>
+      <circle cx="60" cy="55" r="44" fill="none" stroke="rgba(245,158,11,0.28)" stroke-width="3"/>
+      <!-- Policajt so zdvihnutou pravou rukou + smerovka -->
+      <circle cx="60" cy="34" r="9" fill="${skin}"/>
+      <path d="M49 29 Q60 20 71 29 L69 32 L51 32 Z" fill="${cap}"/>
+      <rect x="46" y="44" width="28" height="28" rx="6" fill="${vest}"/>
+      <rect x="46" y="55" width="28" height="3.5" fill="#e2e8f0"/>
+      <rect x="46" y="62" width="28" height="3.5" fill="#e2e8f0"/>
+      <!-- Ľavá ruka dole -->
+      <rect x="74" y="46" width="9" height="24" rx="4.5" fill="${uniform}"/>
+      <!-- Pravá ruka hore -->
+      <rect x="37" y="18" width="9" height="28" rx="4.5" fill="${uniform}"/>
+      <circle cx="41.5" cy="16" r="4" fill="${skin}"/>
+      <!-- Smerovka / terčík -->
+      <rect x="39.5" y="4" width="4" height="12" rx="2" fill="#ef4444" stroke="#ffffff" stroke-width="1"/>
+      <rect x="49" y="72" width="9" height="24" rx="3.5" fill="${uniform}"/>
+      <rect x="62" y="72" width="9" height="24" rx="3.5" fill="${uniform}"/>
     </svg>`;
 }

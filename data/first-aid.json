@@ -1,0 +1,97 @@
+{
+  "emergencyNumbers": [
+    {
+      "num": "112",
+      "title": "Integrovaný záchranný systém",
+      "note": "Univerzálne číslo v celej EÚ (polícia, záchranka, hasiči). Funguje aj bez SIM karty.",
+      "color": "red"
+    },
+    {
+      "num": "155",
+      "title": "Záchranná zdravotná služba",
+      "note": "Pri zraneniach, bezvedomí alebo náhlom ohrození života.",
+      "color": "red"
+    },
+    {
+      "num": "158",
+      "title": "Polícia",
+      "note": "Dopravná nehoda, podozrenie na alkohol, poškodenie cudzieho majetku alebo nezhoda.",
+      "color": "blue"
+    },
+    {
+      "num": "150",
+      "title": "Hasičský zbor",
+      "note": "Požiar vozidla, únik paliva/oleja, zakliesnené osoby.",
+      "color": "amber"
+    }
+  ],
+  "comparison": {
+    "skodova": {
+      "title": "Škodová udalosť",
+      "badge": "Bez polície (158)",
+      "color": "amber",
+      "summary": "Bežný „ťukanec“ na parkovisku alebo v kolóne bez zranení a vážnych následkov.",
+      "conditions": [
+        "Nikto nie je zranený ani usmrtený.",
+        "Nejde o poškodenie cesty, zvodidiel alebo všeobecne prospešného zariadenia.",
+        "Nedochádza k úniku nebezpečných vecí.",
+        "Žiadny z účastníkov nie je pod vplyvom alkoholu alebo inej návykovej látky.",
+        "Účastníci sa jednoznačne dohodli na zavinení."
+      ],
+      "steps": [
+        "Zapni výstražné svetlá, obleč si vestu a zabezpeč miesto.",
+        "Odfoť postavenie áut, škody a EČV z viacerých uhlov.",
+        "Ak autá bránia premávke, po odfotení ich presuň na bezpečné miesto.",
+        "Spoločne vyplňte a podpíšte Správu o nehode (uvedie sa jasný vinník).",
+        "Nahlás udalosť poisťovni (vinník má povinnosť do 15 dní v SR)."
+      ]
+    },
+    "nehoda": {
+      "title": "Dopravná nehoda",
+      "badge": "Vždy volaj políciu (158 / 112)",
+      "color": "red",
+      "summary": "Vážnejšia udalosť, pri ktorej je zo zákona povinnosť privolať políciu.",
+      "conditions": [
+        "Došlo k usmrteniu alebo zraneniu osoby.",
+        "Poškodila sa cesta, dopravná značka, zvodidlo alebo stĺp.",
+        "Unikli nebezpečné látky alebo prevádzkové kvapaliny vo väčšom rozsahu.",
+        "Účastníci sa nevedia dohodnúť, kto nehodu zavinil.",
+        "Je podozrenie na alkohol, drogy alebo jeden z účastníkov z miesta ušiel."
+      ],
+      "steps": [
+        "Okamžite zastav, vypni motor, zapni výstražné svetlá a obleč si reflexnú vestu.",
+        "Poskytni prvú pomoc zraneným a zavolaj 112 (alebo 155 / 158).",
+        "Umiestni výstražný trojuholník (obec/mimo obce min. 50 m, diaľnica min. 100 m).",
+        "Nehýb s vozidlami, pokiaľ to nie je nevyhnutné na záchranu života alebo uvoľnenie premávky (vtedy najprv vyznač polohu).",
+        "Zostaň na mieste až do príchodu polície a nepi alkohol ani upokojujúce látky."
+      ]
+    }
+  },
+  "steps": [
+    {
+      "num": 1,
+      "title": "Chráň najprv seba",
+      "detail": "Zastav na bezpečnom mieste, zatiahni ručnú brzdu, vypni motor a zapni výstražné svetlá. Reflexnú vestu si obleč ešte pred vystúpením z auta."
+    },
+    {
+      "num": 2,
+      "title": "Označ miesto nehody",
+      "detail": "Postav výstražný trojuholník k okraju vozovky: najmenej 50 m za vozidlom (v obci podľa potreby aj bližšie), na diaľnici najmenej 100 m."
+    },
+    {
+      "num": 3,
+      "title": "Skontroluj zranených",
+      "detail": "Oslov posádku a zisti, či sú pri vedomí a dýchajú. Zraneného z auta vyťahuj len pri bezprostrednom ohrození (požiar, hrozba nárazu, zástava dýchania)."
+    },
+    {
+      "num": 4,
+      "title": "Zavolaj 112",
+      "detail": "Povedz: KDE sa to stalo (mesto, kilometer diaľnice, orientačný bod), ČO sa stalo, KOĽKO je zranených a v akom sú stave. Nikdy nezaves ako prvý."
+    },
+    {
+      "num": 5,
+      "title": "Základná prvá pomoc",
+      "detail": "Silné krvácanie zastav pevným tlakom priamo v rane (použi rukavice z lekárničky). Ak človek nereaguje a nedýcha normálne, začni stláčať stred hrudníka (30 stlačení : 2 vdychy, hĺbka 5–6 cm, tempo 100–120/min)."
+    }
+  ]
+}

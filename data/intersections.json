@@ -233,5 +233,136 @@
         "text": "3. Jantárové auto (C) na vedľajšej pustí autá z hlavnej a odbočí vpravo."
       }
     ]
+  },
+  {
+    "id": "int-tram",
+    "title": "Križovatka s električkou",
+    "difficulty": "Pokročilá",
+    "summary": "Hlavná cesta vedie zvisle. Električka ide rovno po strede, modré auto odbočuje vľavo.",
+    "rule": "Pri odbočovaní vľavo aj vpravo cez električkový pás má električka idúca v súbežnom smere vždy prednosť. Vedľajšia cesta čaká posledná.",
+    "tramTrack": "vertical",
+    "signs": [
+      {
+        "pos": "south",
+        "type": "main"
+      },
+      {
+        "pos": "north",
+        "type": "main"
+      },
+      {
+        "pos": "east",
+        "type": "yield"
+      }
+    ],
+    "cars": [
+      {
+        "id": "T",
+        "label": "Električka (T)",
+        "type": "tram",
+        "color": "#facc15",
+        "from": "south-tram",
+        "to": "north-tram",
+        "order": 1
+      },
+      {
+        "id": "A",
+        "label": "Modré (A)",
+        "color": "#3b82f6",
+        "from": "south",
+        "to": "west",
+        "order": 2,
+        "turn": "left"
+      },
+      {
+        "id": "C",
+        "label": "Červené (C)",
+        "color": "#ef4444",
+        "from": "east",
+        "to": "west",
+        "order": 3
+      }
+    ],
+    "steps": [
+      {
+        "car": "T",
+        "text": "1. Električka (T) ide rovno po hlavnej ceste – modré auto jej musí dať prednosť, pretože križuje jej dráhu."
+      },
+      {
+        "car": "A",
+        "text": "2. Modré auto (A) počká, kým električka prejde, a potom bezpečne odbočí vľavo."
+      },
+      {
+        "car": "C",
+        "text": "3. Červené auto (C) stojí na vedľajšej ceste (Daj prednosť) a prejde ako posledné."
+      }
+    ]
+  },
+  {
+    "id": "int-lights",
+    "title": "Semafory nad značkami",
+    "difficulty": "Pokročilá",
+    "summary": "Svetelné signály sú nadradené zvislým dopravným značkám (STOP aj Hlavná cesta).",
+    "rule": "Keď fungujú semafory, dopravné značky upravujúce prednosť (Hlavná cesta, Daj prednosť, STOP) neplatia! Riadiš sa výhradne svetlami.",
+    "signs": [
+      {
+        "pos": "south",
+        "type": "stop"
+      },
+      {
+        "pos": "north",
+        "type": "stop"
+      },
+      {
+        "pos": "east",
+        "type": "main"
+      }
+    ],
+    "trafficLights": {
+      "south": "green",
+      "north": "green",
+      "east": "red"
+    },
+    "cars": [
+      {
+        "id": "A",
+        "label": "Zelené (A)",
+        "color": "#10b981",
+        "from": "north",
+        "to": "south",
+        "order": 1
+      },
+      {
+        "id": "B",
+        "label": "Modré (B)",
+        "color": "#3b82f6",
+        "from": "south",
+        "to": "west",
+        "order": 2,
+        "turn": "left"
+      },
+      {
+        "id": "C",
+        "label": "Červené (C)",
+        "color": "#ef4444",
+        "from": "east",
+        "to": "west",
+        "order": 3
+      }
+    ],
+    "steps": [
+      {
+        "car": "A",
+        "text": "1. Zelené (A) má na semafore ZELENÚ a ide rovno – značka STOP pod semaforom teraz neplatí."
+      },
+      {
+        "car": "B",
+        "text": "2. Modré (B) má tiež zelenú, no odbočuje vľavo, preto pustí protiidúce zelené auto (A) a potom prejde."
+      },
+      {
+        "car": "C",
+        "text": "3. Červené (C) stojí na ČERVENEJ – aj keď má pod semaforom značku Hlavná cesta, musí čakať."
+      }
+    ]
   }
 ]

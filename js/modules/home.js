@@ -58,15 +58,15 @@ export function renderHome(container, data) {
         <div class="hud-card">
           <div class="hud-top">
             <span class="muted small">Skóre pripravenosti</span>
-            <span class="badge badge-blue">${escapeHtml(rank.title)}</span>
+            <span class="badge badge-blue" id="hud-rank">${escapeHtml(rank.title)}</span>
           </div>
           <div class="hud-score">${readiness}<span>%</span></div>
           <div class="progress-bar" style="margin-top:12px;">
             <div class="progress-fill" style="width:${readiness}%;"></div>
           </div>
           <div class="hud-stats">
-            <div class="hud-stat"><strong>${state.xp} XP</strong><span>Skúsenosti</span></div>
-            <div class="hud-stat"><strong>${state.streak} dní</strong><span>Denná séria</span></div>
+            <div class="hud-stat"><strong id="hud-xp">${state.xp} XP</strong><span>Skúsenosti</span></div>
+            <div class="hud-stat"><strong id="hud-streak">${state.streak} dní</strong><span>Denná séria</span></div>
             <div class="hud-stat"><strong>${state.checklist.length}/${data.checklist.length}</strong><span>Checklist</span></div>
           </div>
         </div>
@@ -109,7 +109,7 @@ export function renderHome(container, data) {
             <div>
               <span class="badge badge-emerald">Interaktívne</span>
               <h3 style="margin-top:10px;font-size:1.35rem;">Akadémia: značky, kokpit a križovatky</h3>
-              <p class="muted">16 slovenských značiek s 3D kartičkami a kvízom, 14 svietiacich kontroliek, 4 animované križovatky krok za krokom, pokyny policajta a checklist pred jazdou.</p>
+              <p class="muted">16 značiek s 3D kartičkami, kokpit s kvízom na kontrolky, 6 animovaných križovatiek (aj električka a semafory), ilustrácie policajta, prvá pomoc a checklist.</p>
             </div>
             <span style="color:var(--accent-emerald);font-weight:700;">Vstúpiť do Akadémie →</span>
           </a>
@@ -127,7 +127,7 @@ export function renderHome(container, data) {
             <div>
               <span class="badge">Magazín</span>
               <h3 style="margin-top:10px;">Garáž & kalkulačky</h3>
-              <p class="muted">8 reálnych áut, zaujímavosti z premávky, kalkulačka brzdnej dráhy a ceny vodičáku.</p>
+              <p class="muted">8 reálnych áut, porovnávač 2 áut vedľa seba, obľúbené, zaujímavosti a 3 praktické kalkulačky.</p>
             </div>
             <span class="muted" style="font-weight:600;">Preskúmať →</span>
           </a>
@@ -255,6 +255,13 @@ export function renderHome(container, data) {
         showToast('Tesne vedľa – prečítaj si vysvetlenie nižšie.', 'error');
       }
       updateState({ dailyQuestionDate: todayIso() });
+      const { current: nextRank } = getRank();
+      const xpEl = container.querySelector('#hud-xp');
+      const stEl = container.querySelector('#hud-streak');
+      const rkEl = container.querySelector('#hud-rank');
+      if (xpEl) xpEl.textContent = `${state.xp} XP`;
+      if (stEl) stEl.textContent = `${state.streak} dní`;
+      if (rkEl) rkEl.textContent = nextRank.title;
       container.querySelector('#daily-exp')?.classList.remove('hidden');
     });
   });

@@ -11,6 +11,7 @@ const DEFAULT_STATE = {
   dailyQuestionDate: null,
   mistakes: [],
   checklist: [],
+  favoriteCars: [],
   history: [],
   bugReports: [],
   savedNewsletter: false
@@ -54,6 +55,7 @@ export function resetProgress() {
     dailyQuestionDate: null,
     mistakes: [],
     checklist: [],
+  favoriteCars: [],
     history: []
   });
 }
@@ -107,4 +109,10 @@ export function getReadinessScore() {
   if (!state.history.length) return 0;
   const recent = state.history.slice(0, 5);
   return Math.round(recent.reduce((sum, item) => sum + item.percent, 0) / recent.length);
+}
+
+export function toggleFavoriteCar(id) {
+  const exists = state.favoriteCars.includes(id);
+  const next = exists ? state.favoriteCars.filter((x) => x !== id) : [...state.favoriteCars, id];
+  updateState({ favoriteCars: next });
 }

@@ -10,7 +10,7 @@ async function fetchJson(file) {
 }
 
 export async function loadAllData() {
-  const [cars, facts, signs, dashboard, intersections, checklist, gestures, gear, questions] = await Promise.all([
+  const [cars, facts, signs, dashboard, intersections, checklist, gestures, gear, questions, firstAid] = await Promise.all([
     fetchJson('cars.json'),
     fetchJson('facts.json'),
     fetchJson('signs.json'),
@@ -19,7 +19,8 @@ export async function loadAllData() {
     fetchJson('checklist.json'),
     fetchJson('gestures.json'),
     fetchJson('driver-gear.json'),
-    fetchJson('questions.json')
+    fetchJson('questions.json'),
+    fetchJson('first-aid.json')
   ]);
-  return { cars, facts, signs, dashboard, intersections, checklist, gestures, gear, questions };
+  return { cars, facts, signs, dashboard, intersections, checklist, gestures, gear, questions, firstAid };
 }

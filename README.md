@@ -4,8 +4,8 @@ Moderná slovenská webová aplikácia na prípravu na vodičský preukaz a spri
 
 ## Hlavné sekcie
 - **Domov:** prehľad pripravenosti, vizuálny pás áut, denná situácia a Bento prehľad modulov.
-- **Akadémia:** atlas 16 dopravných značiek (3D kartičky, rýchly kvíz), digitálny kokpit so 14 svietiacimi kontrolkami, 4 interaktívne animované križovatky (krok za krokom aj režim Otestuj sa), pokyny policajta a semafory pre električky, checklist pred praktickou jazdou.
-- **Garáž:** 8 reálnych áut s detailnými parametrami, 8 zaujímavostí z premávky a 2 kalkulačky (brzdná dráha a orientačná cena vodičáku sk. B).
+- **Akadémia:** atlas 16 dopravných značiek (3D kartičky, rýchly kvíz), digitálny kokpit so 14 svietiacimi kontrolkami a kvízom, 6 interaktívnych animovaných križovatiek (vrátane električky a semaforov) (krok za krokom aj režim Otestuj sa), ilustrácie pokynov policajta, semafory pre električky, modul prvej pomoci a nehody, checklist pred praktickou jazdou.
+- **Garáž:** 8 reálnych áut s obľúbenými a porovnávačom 2 modelov vedľa seba, 8 zaujímavostí z premávky a 3 kalkulačky (mesačné náklady na auto, brzdná dráha a orientačná cena vodičáku sk. B).
 - **Testy:** simulátor elektronickej skúšky podľa pravidiel MV SR (40 otázok, 30 min / 45 min v Dyslexia móde, 1–4 body, hranica 90/100 bodov) s generátorom karty do Stories (PNG 1080×1920).
 - **Pre vodiča:** odporúčaná výbava do prvého auta, poistenie/VIN odkazy a digitálne PDF príručky.
 - **PRO:** cenník, porovnanie výhod, FAQ a aktivácia členstva.

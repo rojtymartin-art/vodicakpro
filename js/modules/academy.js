@@ -1,12 +1,14 @@
 import { state, toggleChecklistItem, addXp } from '../state.js';
 import { escapeHtml, openModal, showToast } from '../ui.js';
-import { renderSignSvg, renderLightSvg, renderIntersectionSvg, renderTramSvg } from '../svg.js';
+import { renderSignSvg, renderLightSvg, renderIntersectionSvg, renderTramSvg, renderPoliceSvg } from '../svg.js';
 
 let activeTab = 'signs';
 let signMode = 'grid'; // grid | flip | quiz
 let signCat = 'all';
 let signQuery = '';
 let lightFilter = 'all';
+let lightMode = 'grid'; // grid | quiz
+let accidentTab = 'skodova';
 let intIndex = 0;
 let intStep = 0;
 let intTestMode = false;
@@ -28,6 +30,7 @@ export function renderAcademy(container, data) {
         <button class="tab-btn ${activeTab === 'lights' ? 'active' : ''}" data-tab="lights">Kokpit / Kontrolky (${data.dashboard.length})</button>
         <button class="tab-btn ${activeTab === 'intersections' ? 'active' : ''}" data-tab="intersections">Križovatky (${data.intersections.length})</button>
         <button class="tab-btn ${activeTab === 'gestures' ? 'active' : ''}" data-tab="gestures">Policajt & električky</button>
+        <button class="tab-btn ${activeTab === 'firstaid' ? 'active' : ''}" data-tab="firstaid">Prvá pomoc & nehoda</button>
         <button class="tab-btn ${activeTab === 'checklist' ? 'active' : ''}" data-tab="checklist">Checklist (${state.checklist.length}/${data.checklist.length})</button>
       </div>
 
@@ -47,6 +50,7 @@ export function renderAcademy(container, data) {
   else if (activeTab === 'lights') renderLights(target, data);
   else if (activeTab === 'intersections') renderIntersections(target, data);
   else if (activeTab === 'gestures') renderGestures(target, data);
+  else if (activeTab === 'firstaid') renderFirstAid(target, data.firstAid);
   else renderChecklist(target, data, container);
 }
 
@@ -228,24 +232,43 @@ function renderLights(el, data) {
   const list = data.dashboard.filter((l) => lightFilter === 'all' || l.severity === lightFilter);
 
   el.innerHTML = `
-    <div class="tabs" style="margin-bottom:16px;">
-      ${filters.map(([k, lbl]) => `<button class="btn btn-sm ${lightFilter === k ? 'btn-blue' : 'btn-ghost'}" data-lf="${k}">${lbl}</button>`).join('')}
-    </div>
-    <div class="cockpit-panel">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px;">
-        <span class="small" style="color:#94a3b8;">Digitálny prístrojový panel – klikni na ľubovoľnú kontrolku</span>
-        <span class="badge" style="background:#181e2c;color:#cbd5e1;">${list.length} kontroliek</span>
-      </div>
-      <div class="grid-4">
-        ${list.map((l) => `
-          <button type="button" class="light-tile" data-light-id="${l.id}">
-            <div class="light-icon light-${l.severity}">${renderLightSvg(l.id)}</div>
-            <span>${escapeHtml(l.name)}</span>
-          </button>
-        `).join('')}
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+      <div class="tabs" style="margin:0;">
+        <button class="tab-btn ${lightMode === 'grid' ? 'active' : ''}" data-lmode="grid">Kokpit</button>
+        <button class="tab-btn ${lightMode === 'quiz' ? 'active' : ''}" data-lmode="quiz">Rýchly kvíz</button>
       </div>
     </div>
+
+    ${lightMode === 'grid' ? `
+      <div class="tabs" style="margin-bottom:16px;">
+        ${filters.map(([k, lbl]) => `<button class="btn btn-sm ${lightFilter === k ? 'btn-blue' : 'btn-ghost'}" data-lf="${k}">${lbl}</button>`).join('')}
+      </div>
+      <div class="cockpit-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px;">
+          <span class="small" style="color:#94a3b8;">Digitálny prístrojový panel – klikni na ľubovoľnú kontrolku</span>
+          <span class="badge" style="background:#181e2c;color:#cbd5e1;">${list.length} kontroliek</span>
+        </div>
+        <div class="grid-4">
+          ${list.map((l) => `
+            <button type="button" class="light-tile" data-light-id="${l.id}">
+              <div class="light-icon light-${l.severity}">${renderLightSvg(l.id)}</div>
+              <span>${escapeHtml(l.name)}</span>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    ` : '<div id="light-quiz-wrap"></div>'}
   `;
+
+  el.querySelectorAll('[data-lmode]').forEach((b) => b.addEventListener('click', () => {
+    lightMode = b.getAttribute('data-lmode');
+    renderLights(el, data);
+  }));
+
+  if (lightMode === 'quiz') {
+    renderLightQuiz(el.querySelector('#light-quiz-wrap'), data.dashboard);
+    return;
+  }
 
   el.querySelectorAll('[data-lf]').forEach((b) => b.addEventListener('click', () => {
     lightFilter = b.getAttribute('data-lf');
@@ -272,6 +295,52 @@ function renderLights(el, data) {
       `);
     });
   });
+}
+
+function renderLightQuiz(el, lights) {
+  const correct = lights[Math.floor(Math.random() * lights.length)];
+  const pool = lights.filter((l) => l.id !== correct.id).sort(() => Math.random() - 0.5).slice(0, 2);
+  const options = [correct, ...pool].sort(() => Math.random() - 0.5);
+
+  el.innerHTML = `
+    <div class="cockpit-panel quiz-box" style="text-align:center;">
+      <span class="badge badge-emerald" style="background:rgba(16,185,129,0.16);">Kvíz na kontrolky · +10 XP</span>
+      <div class="light-icon light-${correct.severity}" style="width:96px;height:96px;margin:22px auto;">
+        ${renderLightSvg(correct.id)}
+      </div>
+      <div class="quiz-opts" style="max-width:480px;margin:0 auto;">
+        ${options.map((o, i) => `
+          <button type="button" class="quiz-opt" data-lq-id="${o.id}" style="color:#f8fafc;background:#10141d;border-color:rgba(255,255,255,0.16);">
+            <span class="quiz-opt-key" style="background:#181e2c;color:#e2e8f0;">${['A', 'B', 'C'][i]}</span>
+            <span>${escapeHtml(o.name)}</span>
+          </button>
+        `).join('')}
+      </div>
+      <p class="small hidden" id="lq-tip" style="margin:14px auto 0;max-width:480px;color:#cbd5e1;">${escapeHtml(correct.action)}</p>
+      <button type="button" class="btn btn-primary hidden" id="lq-next" style="margin-top:16px;">Ďalšia kontrolka →</button>
+    </div>
+  `;
+
+  el.querySelectorAll('[data-lq-id]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const picked = btn.getAttribute('data-lq-id');
+      el.querySelectorAll('[data-lq-id]').forEach((b) => {
+        b.disabled = true;
+        if (b.getAttribute('data-lq-id') === correct.id) b.classList.add('correct');
+      });
+      if (picked === correct.id) {
+        addXp(10);
+        showToast('Správne! +10 XP');
+      } else {
+        btn.classList.add('wrong');
+        showToast(`Správne je: ${correct.name}`, 'error');
+      }
+      el.querySelector('#lq-tip')?.classList.remove('hidden');
+      el.querySelector('#lq-next')?.classList.remove('hidden');
+    });
+  });
+
+  el.querySelector('#lq-next')?.addEventListener('click', () => renderLightQuiz(el, lights));
 }
 
 function renderIntersections(el, data) {
@@ -384,10 +453,11 @@ function renderGestures(el, data) {
     <h3 style="margin-bottom:12px;">Pokyny policajta riadiaceho premávku</h3>
     <div class="grid-3" style="margin-bottom:28px;">
       ${data.gestures.police.map((p) => `
-        <div class="card">
+        <div class="card" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;">
+          ${renderPoliceSvg(p.id)}
           <span class="badge badge-${p.color}">${escapeHtml(p.badge)}</span>
-          <h3 style="margin-top:10px;">${escapeHtml(p.title)}</h3>
-          <p class="small">${escapeHtml(p.desc)}</p>
+          <h3 style="margin:0;">${escapeHtml(p.title)}</h3>
+          <p class="small" style="margin:0;">${escapeHtml(p.desc)}</p>
           <p class="small muted" style="margin:0;">${escapeHtml(p.note)}</p>
         </div>
       `).join('')}
@@ -442,4 +512,75 @@ function renderChecklist(el, data, rootContainer) {
       renderAcademy(rootContainer, data);
     });
   });
+}
+
+function renderFirstAid(el, fa) {
+  const active = fa.comparison[accidentTab];
+  el.innerHTML = `
+    <div style="display:grid;gap:28px;">
+      <section>
+        <h3 style="margin-bottom:12px;">Dôležité tiesňové čísla (SR)</h3>
+        <div class="grid-4">
+          ${fa.emergencyNumbers.map((n) => `
+            <div class="card sos-card ${n.color}">
+              <div class="sos-num">${escapeHtml(n.num)}</div>
+              <strong class="small">${escapeHtml(n.title)}</strong>
+              <p class="small muted" style="margin:0;">${escapeHtml(n.note)}</p>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+          <div>
+            <h3 style="margin:0;">Škodová udalosť vs. Dopravná nehoda</h3>
+            <p class="small muted" style="margin:4px 0 0;">Kedy stačí vyplniť papier a kedy musíš povinne volať políciu?</p>
+          </div>
+          <div class="tabs" style="margin:0;">
+            <button class="tab-btn ${accidentTab === 'skodova' ? 'active' : ''}" data-atab="skodova">Škodová udalosť</button>
+            <button class="tab-btn ${accidentTab === 'nehoda' ? 'active' : ''}" data-atab="nehoda">Dopravná nehoda</button>
+          </div>
+        </div>
+
+        <span class="badge badge-${active.color}">${escapeHtml(active.badge)}</span>
+        <p style="margin-top:10px;">${escapeHtml(active.summary)}</p>
+
+        <div class="grid-2">
+          <div class="card" style="background:var(--bg-page);">
+            <strong class="small">Kedy ide o tento prípad</strong>
+            <ul class="small muted" style="padding-left:18px;margin:8px 0 0;display:grid;gap:6px;">
+              ${active.conditions.map((c) => `<li>${escapeHtml(c)}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="card" style="background:var(--bg-page);">
+            <strong class="small" style="color:var(--accent-emerald);">Ako postupovať</strong>
+            <ol class="small muted" style="padding-left:18px;margin:8px 0 0;display:grid;gap:6px;">
+              ${active.steps.map((s) => `<li>${escapeHtml(s)}</li>`).join('')}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h3 style="margin-bottom:12px;">5 krokov pri vážnej dopravnej nehode</h3>
+        <div style="display:grid;gap:10px;">
+          ${fa.steps.map((s) => `
+            <div class="card" style="display:flex;gap:14px;align-items:flex-start;">
+              <div class="step-num-circle">${s.num}</div>
+              <div>
+                <strong>${escapeHtml(s.title)}</strong>
+                <p class="small muted" style="margin:4px 0 0;">${escapeHtml(s.detail)}</p>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+    </div>
+  `;
+
+  el.querySelectorAll('[data-atab]').forEach((b) => b.addEventListener('click', () => {
+    accidentTab = b.getAttribute('data-atab');
+    renderFirstAid(el, fa);
+  }));
 }
