@@ -1,6 +1,6 @@
 import { CONFIG } from '../config.js';
-import { state, addXp, getRank, getReadinessScore, todayIso, updateState } from '../state.js';
-import { escapeHtml, bindImageFallbacks, showToast, openModal } from '../ui.js';
+import { state, BADGES, addXp, getRank, getReadinessScore, todayIso, updateState } from '../state.js';
+import { escapeHtml, bindImageFallbacks, showToast, openModal, postToEndpoint } from '../ui.js';
 
 const DAILY_QUESTIONS = [
   {
@@ -67,7 +67,7 @@ export function renderHome(container, data) {
           <div class="hud-stats">
             <div class="hud-stat"><strong id="hud-xp">${state.xp} XP</strong><span>Skúsenosti</span></div>
             <div class="hud-stat"><strong id="hud-streak">${state.streak} dní</strong><span>Denná séria</span></div>
-            <div class="hud-stat"><strong>${state.checklist.length}/${data.checklist.length}</strong><span>Checklist</span></div>
+            <div class="hud-stat"><strong id="hud-badges">${state.unlockedBadges.length}/${BADGES.length}</strong><span>Odznaky</span></div>
           </div>
         </div>
       </div>
@@ -109,7 +109,7 @@ export function renderHome(container, data) {
             <div>
               <span class="badge badge-emerald">Interaktívne</span>
               <h3 style="margin-top:10px;font-size:1.35rem;">Akadémia: značky, kokpit a križovatky</h3>
-              <p class="muted">16 značiek s 3D kartičkami, kokpit s kvízom na kontrolky, 6 animovaných križovatiek (aj električka a semafory), ilustrácie policajta, prvá pomoc a checklist.</p>
+              <p class="muted">24 značiek s 3D kartičkami, kokpit s kvízom, 8 animovaných križovatiek (aj kruháč, električka a chodec), reakčný čas, rýchlosti & pokuty a prvá pomoc.</p>
             </div>
             <span style="color:var(--accent-emerald);font-weight:700;">Vstúpiť do Akadémie →</span>
           </a>
@@ -127,7 +127,7 @@ export function renderHome(container, data) {
             <div>
               <span class="badge">Magazín</span>
               <h3 style="margin-top:10px;">Garáž & kalkulačky</h3>
-              <p class="muted">8 reálnych áut, porovnávač 2 áut vedľa seba, obľúbené, zaujímavosti a 3 praktické kalkulačky.</p>
+              <p class="muted">12 reálnych áut, porovnávač, obľúbené, 4 kalkulačky (aj cena cesty), slovník skratiek a sezónna údržba.</p>
             </div>
             <span class="muted" style="font-weight:600;">Preskúmať →</span>
           </a>
@@ -222,6 +222,37 @@ export function renderHome(container, data) {
       </div>
     </section>
 
+
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Vedel si, že…</h2>
+            <p class="muted">Krátke zaujímavosti z fyziky jazdy, histórie a praxe na cestách.</p>
+          </div>
+          <a href="#garaz" class="btn btn-ghost btn-sm">Všetky články (${data.facts.length})</a>
+        </div>
+        <div class="grid-3">
+          ${data.facts.slice(0, 3).map((f) => `
+            <article class="card card-hover media-card">
+              <div class="media-thumb" data-fallback="${escapeHtml(f.tag)}">
+                <img src="${f.image}" alt="${escapeHtml(f.title)}" loading="lazy" data-fallback-img />
+                <span class="badge badge-blue">${escapeHtml(f.tag)}</span>
+              </div>
+              <div class="media-body">
+                <h3>${escapeHtml(f.title)}</h3>
+                <p class="muted small">${escapeHtml(f.excerpt)}</p>
+                <div class="media-foot">
+                  <span class="small muted">${escapeHtml(f.readTime)}</span>
+                  <button type="button" class="link-btn small" style="color:var(--accent-blue);font-weight:600;" data-home-fact="${f.id}">Čítať →</button>
+                </div>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      </div>
+    </section>
+
     <section class="section" style="padding-top:0;">
       <div class="container">
         <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;">
@@ -262,14 +293,37 @@ export function renderHome(container, data) {
       if (xpEl) xpEl.textContent = `${state.xp} XP`;
       if (stEl) stEl.textContent = `${state.streak} dní`;
       if (rkEl) rkEl.textContent = nextRank.title;
+      const bdEl = container.querySelector('#hud-badges');
+      if (bdEl) bdEl.textContent = `${state.unlockedBadges.length}/${BADGES.length}`;
       container.querySelector('#daily-exp')?.classList.remove('hidden');
     });
   });
 
-  container.querySelector('#newsletter-form')?.addEventListener('submit', (e) => {
+  container.querySelectorAll('[data-home-fact]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const f = data.facts.find((x) => x.id === btn.getAttribute('data-home-fact'));
+      if (!f) return;
+      openModal(f.title, `
+        <div class="media-thumb" style="border-radius:14px;height:200px;margin-bottom:14px;" data-fallback="${escapeHtml(f.tag)}">
+          <img src="${f.image}" alt="${escapeHtml(f.title)}" data-fallback-img />
+        </div>
+        <span class="badge badge-blue">${escapeHtml(f.tag)} · ${escapeHtml(f.readTime)}</span>
+        <p style="margin-top:12px;">${escapeHtml(f.body)}</p>
+        <div class="card" style="background:var(--bg-page);">
+          <strong class="small" style="color:var(--accent-emerald);">Čo si zapamätať</strong>
+          <p class="small muted" style="margin:6px 0 0;">${escapeHtml(f.takeaway)}</p>
+        </div>
+      `);
+    });
+  });
+
+  container.querySelector('#newsletter-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const email = container.querySelector('#newsletter-email')?.value.trim();
     if (!email) return;
+    if (CONFIG.links.newsletterEndpoint) {
+      await postToEndpoint(CONFIG.links.newsletterEndpoint, { email, source: 'vodicakpro' });
+    }
     updateState({ savedNewsletter: true });
     showToast('Ďakujeme! Tvoj e-mail bol zaznamenaný.');
     openModal('Hotovo', `<p>Prihlásenie pre <strong>${escapeHtml(email)}</strong> sme uložili. Keď bude PDF ťahák pripravený na odoslanie, dáme ti vedieť.</p>`);

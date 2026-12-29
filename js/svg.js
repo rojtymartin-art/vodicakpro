@@ -75,7 +75,42 @@ export function renderSignSvg(id) {
       <polygon points="44,24 31,24 37,35" fill="${white}"/>`,
     'info-oneway': `
       <rect x="10" y="10" width="80" height="80" rx="8" fill="${blue}" stroke="${white}" stroke-width="2.5"/>
-      <path d="M50 74 L50 30 M32 46 L50 26 L68 46" fill="none" stroke="${white}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`
+      <path d="M50 74 L50 30 M32 46 L50 26 L68 46" fill="none" stroke="${white}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`,
+    'mand-straight': `
+      <circle cx="50" cy="50" r="43" fill="${blue}" stroke="${white}" stroke-width="2.5"/>
+      <path d="M50 76 V28 M34 44 L50 26 L66 44" fill="none" stroke="${white}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`,
+    'mand-right': `
+      <circle cx="50" cy="50" r="43" fill="${blue}" stroke="${white}" stroke-width="2.5"/>
+      <path d="M26 50 H72 M56 34 L74 50 L56 66" fill="none" stroke="${white}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`,
+    'no-left': `
+      <circle cx="50" cy="50" r="40" fill="${white}" stroke="${red}" stroke-width="10"/>
+      <path d="M60 72 V50 Q60 40 48 40 H32 M42 30 L30 40 L42 50" fill="none" stroke="${dark}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="23" y1="23" x2="77" y2="77" stroke="${red}" stroke-width="8"/>`,
+    'no-trucks': `
+      <circle cx="50" cy="50" r="40" fill="${white}" stroke="${red}" stroke-width="10"/>
+      <rect x="24" y="37" width="32" height="22" rx="2" fill="${dark}"/>
+      <path d="M56 44 H69 L75 51 V59 H56 Z" fill="${dark}"/>
+      <rect x="60" y="47" width="8" height="5" fill="${white}"/>
+      <circle cx="33" cy="61" r="5" fill="${dark}"/><circle cx="65" cy="61" r="5" fill="${dark}"/>`,
+    'info-highway': `
+      <rect x="10" y="10" width="80" height="80" rx="8" fill="${red}" stroke="${white}" stroke-width="2.5"/>
+      <path d="M22 80 L40 24 H46 L36 80 Z M78 80 L60 24 H54 L64 80 Z" fill="${white}"/>
+      <rect x="18" y="42" width="64" height="8" rx="1" fill="${white}"/>
+      <rect x="46" y="42" width="8" height="16" fill="${white}"/>`,
+    'info-parking': `
+      <rect x="10" y="10" width="80" height="80" rx="8" fill="${blue}" stroke="${white}" stroke-width="2.5"/>
+      <text x="50" y="70" text-anchor="middle" fill="${white}" font-size="60" font-weight="800" font-family="Inter,sans-serif">P</text>`,
+    'info-living': `
+      <rect x="8" y="18" width="84" height="64" rx="7" fill="${blue}" stroke="${white}" stroke-width="2.5"/>
+      <polygon points="18,46 31,32 44,46" fill="${white}"/>
+      <rect x="22" y="46" width="18" height="16" fill="${white}"/>
+      <rect x="60" y="50" width="22" height="10" rx="3" fill="${white}"/>
+      <rect x="64" y="44" width="14" height="7" rx="2" fill="${white}"/>
+      <circle cx="50" cy="40" r="3.8" fill="${white}"/>
+      <path d="M50 45 L47 58 M50 45 L53 58 M45 49 L55 49" stroke="${white}" stroke-width="3" stroke-linecap="round"/>`,
+    'warn-deer': `
+      <polygon points="50,10 92,86 8,86" fill="${white}" stroke="${red}" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M32 68 L44 58 L58 55 L64 46 L70 46 L67 51 L63 59 L68 72 M56 60 L58 74 M44 62 L38 74 M63 45 L60 37 M65 44 L69 38" stroke="${dark}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
   };
   return `<svg viewBox="0 0 100 100" aria-hidden="true">${map[id] || map['stop']}</svg>`;
 }
@@ -105,14 +140,21 @@ const START_POS = {
   south: { x: 238, y: 334, rot: 0 },
   east: { x: 334, y: 162, rot: 270 },
   west: { x: 66, y: 238, rot: 90 },
-  'south-tram': { x: 200, y: 334, rot: 0 }
+  'south-tram': { x: 200, y: 334, rot: 0 },
+  'rb-inner': { x: 200, y: 274, rot: 90 },
+  'rb-south': { x: 232, y: 362, rot: 0 },
+  'rb-west': { x: 38, y: 232, rot: 90 },
+  'ped-east-top': { x: 288, y: 146, rot: 180 }
 };
 const EXIT_POS = {
   north: { x: 238, y: -45 },
   south: { x: 162, y: 445 },
   east: { x: 445, y: 238 },
   west: { x: -45, y: 162 },
-  'north-tram': { x: 200, y: -55 }
+  'north-tram': { x: 200, y: -55 },
+  'rb-east-in': { x: 274, y: 200 },
+  'rb-south-in': { x: 200, y: 274 },
+  'ped-east-bot': { x: 288, y: 256 }
 };
 
 function renderMiniTrafficLight(color, x, y) {
@@ -137,6 +179,27 @@ function renderMiniSign(type, x, y) {
     return `<g transform="translate(${x},${y})"><polygon points="-12,-10 12,-10 0,12" fill="#fff" stroke="#dc2626" stroke-width="3.5" stroke-linejoin="round"/></g>`;
   }
   return `<g transform="translate(${x},${y})"><polygon points="-6,-12 6,-12 12,-6 12,6 6,12 -6,12 -12,6 -12,-6" fill="#dc2626" stroke="#fff" stroke-width="1.5"/></g>`;
+}
+
+function renderRoundaboutBg() {
+  return `
+    <rect width="400" height="400" fill="#13251f"/>
+    <rect x="148" y="0" width="104" height="400" fill="#27303f"/>
+    <rect x="0" y="148" width="400" height="104" fill="#27303f"/>
+    <circle cx="200" cy="200" r="112" fill="#27303f" stroke="#475569" stroke-width="2"/>
+    <circle cx="200" cy="200" r="52" fill="#13251f" stroke="#cbd5e1" stroke-width="4"/>
+    <circle cx="200" cy="200" r="40" fill="#1a332a"/>
+    <circle cx="200" cy="200" r="82" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="10 10" opacity="0.6"/>
+    <!-- Yield signs -->
+    ${renderMiniSign('yield', 268, 326)}
+    ${renderMiniSign('yield', 74, 268)}
+    <!-- Yield dashed lines -->
+    <line x1="200" y1="312" x2="252" y2="312" stroke="#fff" stroke-width="4" stroke-dasharray="7 5"/>
+    <line x1="88" y1="200" x2="88" y2="252" stroke="#fff" stroke-width="4" stroke-dasharray="7 5"/>
+    <!-- Direction arrow inside island -->
+    <path d="M186 196 A15 15 0 1 0 208 186" fill="none" stroke="#3b82f6" stroke-width="3.5" stroke-linecap="round"/>
+    <polygon points="212,189 202,182 204,194" fill="#3b82f6"/>
+  `;
 }
 
 export function renderIntersectionSvg(scene, passedIds = []) {
@@ -184,7 +247,11 @@ export function renderIntersectionSvg(scene, passedIds = []) {
     return `
       <g class="int-car ${passed ? 'passed' : ''}" data-car-id="${car.id}" style="transform: translate(${tx}px, ${ty}px);">
         <g transform="rotate(${start.rot})">
-          ${car.type === 'tram'
+          ${car.type === 'pedestrian'
+            ? `<circle cx="0" cy="0" r="14" fill="${car.color}" stroke="#0f172a" stroke-width="2.5"/>
+               <circle cx="0" cy="-3" r="4" fill="#0f172a"/>
+               <path d="M-5 6 Q0 2 5 6" stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round"/>`
+            : car.type === 'tram'
             ? `<rect x="-12" y="-36" width="24" height="72" rx="5" fill="${car.color}" stroke="#0f172a" stroke-width="2"/>
                <rect x="-8" y="-30" width="16" height="9" rx="2" fill="#0f172a"/>
                <rect x="-8" y="21" width="16" height="9" rx="2" fill="#0f172a"/>
@@ -202,6 +269,14 @@ export function renderIntersectionSvg(scene, passedIds = []) {
         <text x="0" y="4.5" text-anchor="middle" fill="#fff" font-size="13" font-weight="800" font-family="Inter,sans-serif">${car.id}</text>
       </g>`;
   }).join('');
+
+  const crosswalkMarkup = scene.crosswalk === 'east'
+    ? [138, 158, 178, 198, 218, 238, 256].map((y) => `<rect x="276" y="${y}" width="24" height="10" rx="2" fill="#f8fafc" opacity="0.9"/>`).join('')
+    : '';
+
+  if (scene.layout === 'roundabout') {
+    return `<svg viewBox="0 0 400 400" aria-label="${scene.title}">${renderRoundaboutBg()}${carsMarkup}</svg>`;
+  }
 
   return `
     <svg viewBox="0 0 400 400" aria-label="${scene.title}">
@@ -225,6 +300,7 @@ export function renderIntersectionSvg(scene, passedIds = []) {
       <line x1="134" y1="126" x2="196" y2="126" stroke="#ffffff" stroke-width="4"/>
       <line x1="274" y1="134" x2="274" y2="196" stroke="#ffffff" stroke-width="4"/>
       <line x1="126" y1="204" x2="126" y2="266" stroke="#ffffff" stroke-width="4"/>
+      ${crosswalkMarkup}
       ${signsMarkup}
       ${lightsMarkup}
       ${carsMarkup}

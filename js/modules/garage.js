@@ -5,6 +5,8 @@ let garageTab = 'cars';
 let carCat = 'all';
 let compareA = 'skoda-octavia';
 let compareB = 'vw-golf';
+let glossQuery = '';
+let seasonId = 'spring';
 
 export function renderGarage(container, data) {
   const favCount = state.favoriteCars.length;
@@ -13,7 +15,7 @@ export function renderGarage(container, data) {
       <div class="container">
         <span class="badge badge-blue">Automobilový magazín</span>
         <h1 style="margin-top:8px;font-size:clamp(1.8rem,3.5vw,2.6rem);">Garáž & Zaujímavosti</h1>
-        <p class="muted" style="max-width:640px;">Overené autá pre začiatočníkov, porovnávač dvoch modelov vedľa seba, zaujímavosti z premávky a 3 užitočné kalkulačky.</p>
+        <p class="muted" style="max-width:640px;">12 reálnych áut s porovnávačom a obľúbenými, zaujímavosti z premávky, 4 kalkulačky, slovník skratiek a sezónna údržba.</p>
       </div>
     </div>
 
@@ -22,7 +24,9 @@ export function renderGarage(container, data) {
         <button class="tab-btn ${garageTab === 'cars' ? 'active' : ''}" data-gtab="cars">Reálne autá (${data.cars.length})${favCount ? ` · ♥ ${favCount}` : ''}</button>
         <button class="tab-btn ${garageTab === 'compare' ? 'active' : ''}" data-gtab="compare">Porovnávač</button>
         <button class="tab-btn ${garageTab === 'facts' ? 'active' : ''}" data-gtab="facts">Zaujímavosti (${data.facts.length})</button>
-        <button class="tab-btn ${garageTab === 'calc' ? 'active' : ''}" data-gtab="calc">Kalkulačky (3)</button>
+        <button class="tab-btn ${garageTab === 'calc' ? 'active' : ''}" data-gtab="calc">Kalkulačky (4)</button>
+        <button class="tab-btn ${garageTab === 'glossary' ? 'active' : ''}" data-gtab="glossary">Slovník (${data.glossary.length})</button>
+        <button class="tab-btn ${garageTab === 'maint' ? 'active' : ''}" data-gtab="maint">Sezónna údržba</button>
       </div>
       <div id="garage-content"></div>
     </div>
@@ -39,6 +43,8 @@ export function renderGarage(container, data) {
   if (garageTab === 'cars') renderCars(target, data.cars, container, data);
   else if (garageTab === 'compare') renderCompare(target, data.cars);
   else if (garageTab === 'facts') renderFacts(target, data.facts);
+  else if (garageTab === 'glossary') renderGlossary(target, data.glossary);
+  else if (garageTab === 'maint') renderMaintenance(target, data.maintenance);
   else renderCalculators(target);
 }
 
@@ -313,6 +319,50 @@ function renderCalculators(el) {
         </div>
       </div>
 
+
+      <div class="card">
+        <span class="badge badge-blue">Nové · Výlet & skladanie na benzín</span>
+        <h3 style="margin-top:8px;">Kalkulačka ceny cesty</h3>
+        <p class="small muted">Vyrátaj si náklady na výlet a koľko eur vychádza na jedného človeka v aute.</p>
+
+        <div class="grid-2" style="margin-top:12px;">
+          <div>
+            <label class="small" style="display:flex;justify-content:space-between;">
+              <span>Vzdialenosť (jedna cesta)</span><strong id="tc-km-val">180 km</strong>
+            </label>
+            <input type="range" class="range" id="tc-km" min="10" max="1500" step="10" value="180" />
+
+            <label class="small" style="display:flex;justify-content:space-between;margin-top:12px;">
+              <span>Spotreba auta</span><strong id="tc-cons-val">6,0 l / 100 km</strong>
+            </label>
+            <input type="range" class="range" id="tc-cons" min="3.5" max="13.0" step="0.5" value="6.0" />
+
+            <label class="small" style="display:flex;justify-content:space-between;margin-top:12px;">
+              <span>Cena paliva</span><strong id="tc-price-val">1,55 € / l</strong>
+            </label>
+            <input type="range" class="range" id="tc-price" min="1.20" max="2.10" step="0.05" value="1.55" />
+
+            <label class="small" style="display:flex;justify-content:space-between;margin-top:12px;">
+              <span>Počet osôb v aute (vrátane vodiča)</span><strong id="tc-ppl-val">3 osoby</strong>
+            </label>
+            <input type="range" class="range" id="tc-ppl" min="1" max="5" step="1" value="3" />
+
+            <label style="display:flex;align-items:center;gap:8px;margin-top:12px;cursor:pointer;" class="small">
+              <input type="checkbox" id="tc-round" checked style="width:17px;height:17px;accent-color:var(--accent-emerald);" />
+              <span>Cesta tam aj späť (×2)</span>
+            </label>
+          </div>
+
+          <div style="display:flex;flex-direction:column;justify-content:center;gap:12px;">
+            <div class="card" style="background:var(--bg-page);text-align:center;">
+              <span class="small muted">Cena na 1 osobu</span>
+              <div style="font-family:var(--font-display);font-size:2.4rem;font-weight:800;color:var(--accent-blue);" id="tc-per">11,16 €</div>
+              <span class="small muted" id="tc-sub">Spolu 33,48 € · 21,6 l paliva · 360 km</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="grid-2">
         <div class="card">
           <span class="badge badge-amber">Fyzika v praxi</span>
@@ -422,6 +472,26 @@ function renderCalculators(el) {
     el.querySelector('#mc-b-serv').style.width = `${100 - fPct - iPct}%`;
   }
 
+
+  function updateTrip() {
+    const oneWay = Number(el.querySelector('#tc-km').value);
+    const round = el.querySelector('#tc-round').checked;
+    const cons = Number(el.querySelector('#tc-cons').value);
+    const price = Number(el.querySelector('#tc-price').value);
+    const ppl = Number(el.querySelector('#tc-ppl').value);
+    const dist = round ? oneWay * 2 : oneWay;
+    const liters = (dist / 100) * cons;
+    const total = liters * price;
+    const per = total / ppl;
+
+    el.querySelector('#tc-km-val').textContent = `${oneWay} km`;
+    el.querySelector('#tc-cons-val').textContent = `${cons.toFixed(1).replace('.', ',')} l / 100 km`;
+    el.querySelector('#tc-price-val').textContent = `${price.toFixed(2).replace('.', ',')} € / l`;
+    el.querySelector('#tc-ppl-val').textContent = ppl === 1 ? '1 osoba' : ppl <= 4 ? `${ppl} osoby` : `${ppl} osôb`;
+    el.querySelector('#tc-per').textContent = `${per.toFixed(2).replace('.', ',')} €`;
+    el.querySelector('#tc-sub').textContent = `Spolu ${total.toFixed(2).replace('.', ',')} € · ${liters.toFixed(1).replace('.', ',')} l paliva · ${dist} km`;
+  }
+
   function updateBrake() {
     const v = Number(el.querySelector('#bc-speed').value);
     const t = Number(el.querySelector('#bc-react').value);
@@ -459,9 +529,85 @@ function renderCalculators(el) {
   }
 
   ['#mc-km', '#mc-cons', '#mc-price', '#mc-ins', '#mc-serv'].forEach((s) => el.querySelector(s).addEventListener('input', updateMonthly));
+  ['#tc-km', '#tc-cons', '#tc-price', '#tc-ppl', '#tc-round'].forEach((s) => el.querySelector(s).addEventListener('input', updateTrip));
   ['#bc-speed', '#bc-react', '#bc-surface'].forEach((s) => el.querySelector(s).addEventListener('input', updateBrake));
   ['#cc-course', '#cc-doc', '#cc-aid', '#cc-fee', '#cc-extra'].forEach((s) => el.querySelector(s).addEventListener('input', updateCost));
   updateMonthly();
+  updateTrip();
   updateBrake();
   updateCost();
+}
+
+function renderGlossary(el, items) {
+  const q = glossQuery.trim().toLowerCase();
+  const filtered = items.filter((i) =>
+    !q || i.term.toLowerCase().includes(q) || i.full.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q)
+  );
+
+  el.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px;">
+      <p class="small muted" style="margin:0;">Najčastejšie skratky z inzerátov, autoškoly a palubnej dosky.</p>
+      <input type="search" class="input" id="gloss-search" placeholder="Hľadať (napr. ABS, DSG, VIN)…" value="${escapeHtml(glossQuery)}" style="max-width:280px;" />
+    </div>
+    ${!filtered.length ? `<div class="card"><p class="muted" style="margin:0;">Nenašli sa žiadne skratky.</p></div>` : `
+      <div class="grid-3">
+        ${filtered.map((g) => `
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+              <h3 style="margin:0;color:var(--accent-emerald);">${escapeHtml(g.term)}</h3>
+              <span class="badge">${escapeHtml(g.cat)}</span>
+            </div>
+            <div class="muted" style="font-size:0.78rem;margin-bottom:8px;">${escapeHtml(g.full)}</div>
+            <p class="small muted" style="margin:0;">${escapeHtml(g.desc)}</p>
+          </div>
+        `).join('')}
+      </div>
+    `}
+  `;
+
+  const inp = el.querySelector('#gloss-search');
+  if (inp) {
+    inp.addEventListener('input', (e) => {
+      glossQuery = e.target.value;
+      renderGlossary(el, items);
+      const next = el.querySelector('#gloss-search');
+      if (next) { next.focus(); next.setSelectionRange(glossQuery.length, glossQuery.length); }
+    });
+  }
+}
+
+function renderMaintenance(el, seasons) {
+  const cur = seasons.find((s) => s.id === seasonId) || seasons[0];
+  el.innerHTML = `
+    <div class="tabs" style="margin-bottom:18px;">
+      ${seasons.map((s) => `
+        <button class="btn btn-sm ${s.id === cur.id ? 'btn-blue' : 'btn-ghost'}" data-sid="${s.id}">${escapeHtml(s.season)} (${escapeHtml(s.months)})</button>
+      `).join('')}
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+        <div>
+          <span class="badge badge-${cur.color}">${escapeHtml(cur.badge)}</span>
+          <h2 style="margin-top:8px;">${escapeHtml(cur.season)} – na čo nezabudnúť</h2>
+        </div>
+        <span class="muted small">${escapeHtml(cur.months)}</span>
+      </div>
+      <div class="grid-2">
+        ${cur.items.map((it, idx) => `
+          <div class="card" style="background:var(--bg-page);display:flex;gap:12px;align-items:flex-start;">
+            <div class="step-num-circle">${idx + 1}</div>
+            <div>
+              <strong>${escapeHtml(it.title)}</strong>
+              <p class="small muted" style="margin:4px 0 0;">${escapeHtml(it.note)}</p>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+
+  el.querySelectorAll('[data-sid]').forEach((b) => b.addEventListener('click', () => {
+    seasonId = b.getAttribute('data-sid');
+    renderMaintenance(el, seasons);
+  }));
 }

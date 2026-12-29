@@ -142,5 +142,77 @@
     "catLabel": "Informatívne",
     "desc": "Označuje cestu s premávkou povolenou len v smere šípky.",
     "tip": "Pri odbočovaní vľavo sa zaraď až k ľavému okraju vozovky."
+  },
+  {
+    "id": "mand-straight",
+    "code": "205",
+    "name": "Prikázaný smer jazdy rovno",
+    "category": "prikazove",
+    "catLabel": "Príkazové",
+    "desc": "Prikazuje jazdu výhradne v smere rovno – odbočovanie ani otáčanie nie je dovolené.",
+    "tip": "Sleduj aj dodatkové tabuľky, napríklad výnimku pre autobusy MHD alebo cyklistov."
+  },
+  {
+    "id": "mand-right",
+    "code": "205b",
+    "name": "Prikázaný smer jazdy vpravo",
+    "category": "prikazove",
+    "catLabel": "Príkazové",
+    "desc": "Prikazuje odbočiť vpravo na najbližšej križovatke.",
+    "tip": "Včas zapni pravú smerovku a sleduj chodcov na priechode na bočnej ulici."
+  },
+  {
+    "id": "no-left",
+    "code": "226",
+    "name": "Zákaz odbočovania vľavo",
+    "category": "zakazove",
+    "catLabel": "Zákazové",
+    "desc": "Zakazuje odbočiť vľavo na najbližšej križovatke (zároveň často sprevádza zákaz otáčania).",
+    "tip": "Ak si sa pomýlil, pokračuj rovno a bezpečne sa otoč až na vhodnom mieste – nikdy na poslednú chvíľu cez pruhy."
+  },
+  {
+    "id": "no-trucks",
+    "code": "224",
+    "name": "Zákaz vjazdu nákladných vozidiel",
+    "category": "zakazove",
+    "catLabel": "Zákazové",
+    "desc": "Zakazuje vjazd motorovým vozidlám na prepravu nákladu (zvyčajne nad 3,5 t, ak tabuľka neurčí inak).",
+    "tip": "Pre bežné osobné auto skupiny B táto značka neplatí."
+  },
+  {
+    "id": "info-highway",
+    "code": "311",
+    "name": "Diaľnica",
+    "category": "informativne",
+    "catLabel": "Informatívne",
+    "desc": "Označuje začiatok diaľnice, kde platia osobitné pravidlá (max. 130 km/h, min. konštrukčná 80 km/h).",
+    "tip": "Na diaľnici je zakázané zastavenie, cúvanie aj otáčanie. Nezabudni na platnú elektronickú diaľničnú známku."
+  },
+  {
+    "id": "info-parking",
+    "code": "500",
+    "name": "Parkovisko / Parkovanie",
+    "category": "informativne",
+    "catLabel": "Informatívne",
+    "desc": "Označuje miesto, kde je dovolené zastavenie a státie vozidiel.",
+    "tip": "Vždy skontroluj dodatkovú tabuľku – môže určovať spôsob státia (kolmo, pozdĺžne), platenú zónu alebo rezerváciu."
+  },
+  {
+    "id": "info-living",
+    "code": "315",
+    "name": "Obytná zóna",
+    "category": "informativne",
+    "catLabel": "Informatívne",
+    "desc": "Označuje zónu s maximálnou rýchlosťou 20 km/h. Chodci smú používať cestu v celej šírke a deti sa tam môžu hrať.",
+    "tip": "Pri výjazde z obytnej zóny dávaš prednosť všetkým vozidlám na ceste, na ktorú vchádzaš."
+  },
+  {
+    "id": "warn-deer",
+    "code": "134",
+    "name": "Zver",
+    "category": "vystrazne",
+    "catLabel": "Výstražné",
+    "desc": "Upozorňuje na úsek cesty, kde často prebieha cez vozovku lesná zver.",
+    "tip": "Najväčšie riziko je za úsvitu a súmraku. Zníž rýchlosť a ak vidíš jednu srnku, takmer určite za ňou bežia ďalšie."
   }
 ]

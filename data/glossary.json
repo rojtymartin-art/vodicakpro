@@ -1,0 +1,110 @@
+[
+  {
+    "term": "ABS",
+    "full": "Anti-lock Braking System",
+    "cat": "Bezpečnosť",
+    "desc": "Zabraňuje zablokovaniu kolies pri prudkom brzdení, aby si mohol autom stále zatáčať a vyhnúť sa prekážke."
+  },
+  {
+    "term": "ESP / ESC",
+    "full": "Electronic Stability Program",
+    "cat": "Bezpečnosť",
+    "desc": "Elektronická stabilizácia. Pri začínajúcom šmyku pribrzdí jednotlivé kolesá a uberie výkon motora, aby auto udržala v smere."
+  },
+  {
+    "term": "AEB",
+    "full": "Autonomous Emergency Braking",
+    "cat": "Bezpečnosť",
+    "desc": "Systém autonómneho núdzového brzdenia. Sleduje autá a chodcov pred tebou a pri hroziacej zrážke sám zabrzdí."
+  },
+  {
+    "term": "ACC",
+    "full": "Adaptive Cruise Control",
+    "cat": "Asistenti",
+    "desc": "Adaptívny tempomat, ktorý nielen drží nastavenú rýchlosť, ale automaticky udržiava bezpečný odstup od auta pred tebou."
+  },
+  {
+    "term": "LKA",
+    "full": "Lane Keeping Assist",
+    "cat": "Asistenti",
+    "desc": "Asistent udržiavania v jazdnom pruhu. Upozorní ťa alebo jemne pootočí volantom, ak bez smerovky opúšťaš pruh."
+  },
+  {
+    "term": "BSM / BLIS",
+    "full": "Blind Spot Monitoring",
+    "cat": "Asistenti",
+    "desc": "Sledovanie mŕtveho uhla. Rozsvieti ikonku v spätnom zrkadle, keď vedľa teba ide auto, ktoré nevidíš."
+  },
+  {
+    "term": "HUD",
+    "full": "Head-Up Display",
+    "cat": "Interiér",
+    "desc": "Premietanie rýchlosti, značiek a navigácie priamo na čelné sklo v zornom poli vodiča."
+  },
+  {
+    "term": "DSG / DCT",
+    "full": "Direct-Shift / Dual-Clutch Transmission",
+    "cat": "Pohon",
+    "desc": "Dvojspojková automatická prevodovka, ktorá radí veľmi rýchlo a plynulo (známa najmä z VW/Škoda/Hyundai/Kia)."
+  },
+  {
+    "term": "e-CVT",
+    "full": "Electronic Continuously Variable Transmission",
+    "cat": "Pohon",
+    "desc": "Bezstupňová prevodovka používaná v hybridoch (napr. Toyota). Mimoriadne spoľahlivá a bez klasickej spojky."
+  },
+  {
+    "term": "DPF",
+    "full": "Diesel Particulate Filter",
+    "cat": "Pohon",
+    "desc": "Filter pevných častíc v naftových autách (benzínové majú GPF/OPF). Pri častých krátkych trasách sa môže zanášať."
+  },
+  {
+    "term": "EGR",
+    "full": "Exhaust Gas Recirculation",
+    "cat": "Pohon",
+    "desc": "Ventil recirkulácie výfukových plynov, ktorý znižuje emisie oxidov dusíka (NOx)."
+  },
+  {
+    "term": "MHEV / HEV / PHEV",
+    "full": "Mild / Full / Plug-in Hybrid",
+    "cat": "Pohon",
+    "desc": "Stupne hybridného pohonu: MHEV len jemne pomáha, HEV sa nabíja sám (napr. Yaris), PHEV nabiješ zo zásuvky."
+  },
+  {
+    "term": "LPG",
+    "full": "Liquefied Petroleum Gas",
+    "cat": "Pohon",
+    "desc": "Skvapalnený ropný plyn. Lacnejšie palivo obľúbené v úsporných autách (napr. Dacia ECO-G)."
+  },
+  {
+    "term": "TPMS",
+    "full": "Tire Pressure Monitoring System",
+    "cat": "Bezpečnosť",
+    "desc": "Systém sledovania tlaku v pneumatikách. Upozorní na defekt alebo pokles tlaku."
+  },
+  {
+    "term": "ISOFIX",
+    "full": "International Standards Org. Fix",
+    "cat": "Bezpečnosť",
+    "desc": "Normované kovové úchyty na zadných sedadlách na rýchle a pevné upevnenie detskej autosedačky."
+  },
+  {
+    "term": "VIN",
+    "full": "Vehicle Identification Number",
+    "cat": "Doklady",
+    "desc": "Jedinečné 17-miestne rodné číslo auta (nájdeš ho pod čelným sklom aj v techničáku). Slúži na overenie histórie jazdenky."
+  },
+  {
+    "term": "TK / EK",
+    "full": "Technická a emisná kontrola",
+    "cat": "Doklady",
+    "desc": "Povinná kontrola osobného auta: prvýkrát po 4 rokoch od výroby, následne každé 2 roky."
+  },
+  {
+    "term": "PZP / Kasko",
+    "full": "Povinné zmluvné / Havarijné poistenie",
+    "cat": "Doklady",
+    "desc": "PZP je povinné zo zákona a kryje škodu, ktorú spôsobíš iným. Havarijné (Kasko) je dobrovoľné a kryje škodu na tvojom aute."
+  }
+]

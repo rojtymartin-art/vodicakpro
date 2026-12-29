@@ -364,5 +364,114 @@
         "text": "3. Červené (C) stojí na ČERVENEJ – aj keď má pod semaforom značku Hlavná cesta, musí čakať."
       }
     ]
+  },
+  {
+    "id": "int-roundabout",
+    "layout": "roundabout",
+    "title": "Kruhový objazd so značkami",
+    "difficulty": "Základ",
+    "summary": "Zelené auto (A) už krúži vnútri, modré (B) a jantárové (C) čakajú na vjazde so značkou Daj prednosť.",
+    "rule": "Vozidlo idúce v kruhovom objazde označenom značkou Daj prednosť má prednosť pred vchádzajúcimi vozidlami. Smerovku vpravo dávaj až pri výjazde.",
+    "cars": [
+      {
+        "id": "A",
+        "label": "Zelené (A – v kruhu)",
+        "color": "#10b981",
+        "from": "rb-inner",
+        "to": "east",
+        "order": 1,
+        "turn": "right"
+      },
+      {
+        "id": "B",
+        "label": "Modré (B – vjazd juh)",
+        "color": "#3b82f6",
+        "from": "rb-south",
+        "to": "rb-east-in",
+        "order": 2
+      },
+      {
+        "id": "C",
+        "label": "Jantárové (C – vjazd západ)",
+        "color": "#f59e0b",
+        "from": "rb-west",
+        "to": "rb-south-in",
+        "order": 3
+      }
+    ],
+    "steps": [
+      {
+        "car": "A",
+        "text": "1. Zelené auto (A) je už v kruhovom objazde – má prednosť, zapne pravú smerovku a opustí objazd."
+      },
+      {
+        "car": "B",
+        "text": "2. Modré auto (B) na južnom vjazde má teraz kruh voľný a bezpečne vojde dnu (bez smerovky)."
+      },
+      {
+        "car": "C",
+        "text": "3. Jantárové auto (C) na západnom vjazde pustí vozidlá zľava a potom sa zaradí do objazdu."
+      }
+    ]
+  },
+  {
+    "id": "int-pedestrian",
+    "title": "Odbočovanie a priechod pre chodcov",
+    "difficulty": "Stredná",
+    "summary": "Zelené auto ide rovno, modré odbočuje vpravo cez priechod, po ktorom prechádza chodec (P).",
+    "rule": "Vodič odbočujúci vpravo alebo vľavo musí dať prednosť chodcom prechádzajúcim cez vozovku, na ktorú vchádza – aj keď má na semafore alebo značke prednosť.",
+    "crosswalk": "east",
+    "signs": [
+      {
+        "pos": "south",
+        "type": "main"
+      },
+      {
+        "pos": "north",
+        "type": "main"
+      }
+    ],
+    "cars": [
+      {
+        "id": "A",
+        "label": "Zelené (A – rovno)",
+        "color": "#10b981",
+        "from": "north",
+        "to": "south",
+        "order": 1
+      },
+      {
+        "id": "P",
+        "label": "Chodec (P – priechod)",
+        "type": "pedestrian",
+        "color": "#a3e635",
+        "from": "ped-east-top",
+        "to": "ped-east-bot",
+        "order": 2
+      },
+      {
+        "id": "B",
+        "label": "Modré (B – vpravo)",
+        "color": "#3b82f6",
+        "from": "south",
+        "to": "east",
+        "order": 3,
+        "turn": "right"
+      }
+    ],
+    "steps": [
+      {
+        "car": "A",
+        "text": "1. Zelené auto (A) ide po hlavnej rovno a nikoho nekrižuje – prejde ako prvé."
+      },
+      {
+        "car": "P",
+        "text": "2. Chodec (P) na priechode má pri odbočovaní modrého auta prednosť a bezpečne prejde na druhú stranu."
+      },
+      {
+        "car": "B",
+        "text": "3. Modré auto (B) zastaví pred priechodom, pustí chodca a až potom dokončí odbočenie vpravo."
+      }
+    ]
   }
 ]

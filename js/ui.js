@@ -141,6 +141,42 @@ export function initGlobalUi() {
   document.addEventListener('vp:state-change', () => {
     syncProVisibility();
   });
+
+  document.addEventListener('vp:badge-unlocked', (e) => {
+    const b = e.detail;
+    if (b) showToast(`${b.icon} Nový odznak: ${b.title}!`, 'success');
+  });
+
+  window.addEventListener('offline', () => {
+    showToast('Si offline – aplikácia beží z uloženej pamäte.', 'info');
+  });
+  window.addEventListener('online', () => {
+    showToast('Pripojenie na internet bolo obnovené.', 'success');
+  });
+
+  const backBtn = document.getElementById('back-to-top');
+  if (backBtn) {
+    window.addEventListener('scroll', () => {
+      backBtn.classList.toggle('hidden', window.scrollY < 420);
+    }, { passive: true });
+    backBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+}
+
+export async function postToEndpoint(url, payload) {
+  if (!url) return false;
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
 }
 
 export function openDrawer() {

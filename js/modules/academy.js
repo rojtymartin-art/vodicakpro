@@ -1,4 +1,4 @@
-import { state, toggleChecklistItem, addXp } from '../state.js';
+import { state, toggleChecklistItem, addXp, updateState, recordSolvedIntersection, recordReactionTime } from '../state.js';
 import { escapeHtml, openModal, showToast } from '../ui.js';
 import { renderSignSvg, renderLightSvg, renderIntersectionSvg, renderTramSvg, renderPoliceSvg } from '../svg.js';
 
@@ -9,18 +9,44 @@ let signQuery = '';
 let lightFilter = 'all';
 let lightMode = 'grid'; // grid | quiz
 let accidentTab = 'skodova';
+let reactTimer = null;
+let reactStart = 0;
+let reactPhase = 'idle'; // idle | waiting | go | early | done
+let reactLastMs = null;
+let reactKeyHandler = null;
+
+export function setAcademyTab(tab) {
+  activeTab = tab;
+}
+
+export function setAcademySignMode(mode) {
+  activeTab = 'signs';
+  signMode = mode;
+}
+
+export function setAcademyLightMode(mode) {
+  activeTab = 'lights';
+  lightMode = mode;
+}
+
+export function cleanupAcademy() {
+  if (reactTimer) { clearTimeout(reactTimer); reactTimer = null; }
+  if (reactKeyHandler) { document.removeEventListener('keydown', reactKeyHandler); reactKeyHandler = null; }
+  if (reactPhase === 'waiting' || reactPhase === 'go') reactPhase = 'idle';
+}
 let intIndex = 0;
 let intStep = 0;
 let intTestMode = false;
 let intUserOrder = [];
 
 export function renderAcademy(container, data) {
+  cleanupAcademy();
   container.innerHTML = `
     <div class="page-hero view-enter">
       <div class="container">
         <span class="badge badge-emerald">Interaktívna príprava</span>
         <h1 style="margin-top:8px;font-size:clamp(1.8rem,3.5vw,2.6rem);">Akadémia vodiča</h1>
-        <p class="muted" style="max-width:640px;">Vizuálny atlas značiek, svietiaci kokpit kontroliek, animované križovatky krok za krokom, pokyny policajta aj checklist pred praktickou jazdou.</p>
+        <p class="muted" style="max-width:640px;">24 dopravných značiek, svietiaci kokpit s kvízom, 8 animovaných križovatiek, trenažér reakčného času, rýchlosti a pokuty, prvá pomoc aj checklist.</p>
       </div>
     </div>
 
@@ -30,6 +56,8 @@ export function renderAcademy(container, data) {
         <button class="tab-btn ${activeTab === 'lights' ? 'active' : ''}" data-tab="lights">Kokpit / Kontrolky (${data.dashboard.length})</button>
         <button class="tab-btn ${activeTab === 'intersections' ? 'active' : ''}" data-tab="intersections">Križovatky (${data.intersections.length})</button>
         <button class="tab-btn ${activeTab === 'gestures' ? 'active' : ''}" data-tab="gestures">Policajt & električky</button>
+        <button class="tab-btn ${activeTab === 'limits' ? 'active' : ''}" data-tab="limits">Rýchlosti & pokuty</button>
+        <button class="tab-btn ${activeTab === 'reaction' ? 'active' : ''}" data-tab="reaction">Reakčný čas</button>
         <button class="tab-btn ${activeTab === 'firstaid' ? 'active' : ''}" data-tab="firstaid">Prvá pomoc & nehoda</button>
         <button class="tab-btn ${activeTab === 'checklist' ? 'active' : ''}" data-tab="checklist">Checklist (${state.checklist.length}/${data.checklist.length})</button>
       </div>
@@ -50,6 +78,8 @@ export function renderAcademy(container, data) {
   else if (activeTab === 'lights') renderLights(target, data);
   else if (activeTab === 'intersections') renderIntersections(target, data);
   else if (activeTab === 'gestures') renderGestures(target, data);
+  else if (activeTab === 'limits') renderLimits(target, data.limitsFines);
+  else if (activeTab === 'reaction') renderReaction(target);
   else if (activeTab === 'firstaid') renderFirstAid(target, data.firstAid);
   else renderChecklist(target, data, container);
 }
@@ -208,6 +238,7 @@ function renderSignQuiz(el, signs) {
         if (b.getAttribute('data-sq-id') === correct.id) b.classList.add('correct');
       });
       if (picked === correct.id) {
+        updateState({ signsQuizCorrect: state.signsQuizCorrect + 1 });
         addXp(10);
         showToast('Správne! +10 XP');
       } else {
@@ -329,6 +360,7 @@ function renderLightQuiz(el, lights) {
         if (b.getAttribute('data-lq-id') === correct.id) b.classList.add('correct');
       });
       if (picked === correct.id) {
+        updateState({ lightsQuizCorrect: state.lightsQuizCorrect + 1 });
         addXp(10);
         showToast('Správne! +10 XP');
       } else {
@@ -352,7 +384,7 @@ function renderIntersections(el, data) {
   el.innerHTML = `
     <div class="tabs" style="margin-bottom:18px;">
       ${data.intersections.map((s, i) => `
-        <button class="btn btn-sm ${i === intIndex ? 'btn-blue' : 'btn-ghost'}" data-ii="${i}">${i + 1}. ${escapeHtml(s.title)}</button>
+        <button class="btn btn-sm ${i === intIndex ? 'btn-blue' : 'btn-ghost'}" data-ii="${i}">${i + 1}. ${escapeHtml(s.title)}${state.intersectionsSolved.includes(s.id) ? ' ✓' : ''}</button>
       `).join('')}
     </div>
 
@@ -436,6 +468,7 @@ function renderIntersections(el, data) {
         if (id === expected) {
           intUserOrder.push(id);
           if (intUserOrder.length === scene.steps.length) {
+            recordSolvedIntersection(scene.id);
             addXp(20);
             showToast('Perfektné! Križovatka vyriešená (+20 XP).');
           }
@@ -450,6 +483,14 @@ function renderIntersections(el, data) {
 
 function renderGestures(el, data) {
   el.innerHTML = `
+    <h3 style="margin-bottom:10px;">Hierarchia prednosti (kto má vyššie slovo)</h3>
+    <div class="hierarchy-strip">
+      <div class="hierarchy-step"><span class="step-num-circle">1</span><div><strong class="small">Policajt</strong><div class="muted" style="font-size:0.75rem;">Najvyššia priorita</div></div></div>
+      <div class="hierarchy-step"><span class="step-num-circle">2</span><div><strong class="small">Semafory</strong><div class="muted" style="font-size:0.75rem;">Nad značkami</div></div></div>
+      <div class="hierarchy-step"><span class="step-num-circle">3</span><div><strong class="small">Značky</strong><div class="muted" style="font-size:0.75rem;">Zvislé a čiary</div></div></div>
+      <div class="hierarchy-step"><span class="step-num-circle">4</span><div><strong class="small">Pravá ruka</strong><div class="muted" style="font-size:0.75rem;">Keď nič iné nie je</div></div></div>
+    </div>
+
     <h3 style="margin-bottom:12px;">Pokyny policajta riadiaceho premávku</h3>
     <div class="grid-3" style="margin-bottom:28px;">
       ${data.gestures.police.map((p) => `
@@ -583,4 +624,148 @@ function renderFirstAid(el, fa) {
     accidentTab = b.getAttribute('data-atab');
     renderFirstAid(el, fa);
   }));
+}
+
+function renderLimits(el, lf) {
+  el.innerHTML = `
+    <div style="display:grid;gap:26px;">
+      <section>
+        <h3 style="margin-bottom:12px;">Maximálne povolené rýchlosti na Slovensku (sk. B)</h3>
+        <div class="grid-3">
+          ${lf.limits.map((l) => `
+            <div class="card" style="display:flex;gap:14px;align-items:center;">
+              <div class="speed-circle">${escapeHtml(l.speed.replace(' km/h', ''))}</div>
+              <div>
+                <strong class="small">${escapeHtml(l.place)}</strong>
+                <div class="badge badge-${l.color}" style="margin:4px 0;">${escapeHtml(l.speed)}</div>
+                <p class="small muted" style="margin:2px 0 0;font-size:0.8rem;">${escapeHtml(l.note)}</p>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+
+      <section class="card table-wrap">
+        <h3 style="margin-bottom:12px;">Orientačný prehľad najčastejších pokút</h3>
+        <table class="comp-table">
+          <thead>
+            <tr><th>Priestupok</th><th>Orientačná pokuta</th><th>Poznámka</th></tr>
+          </thead>
+          <tbody>
+            ${lf.fines.map((f) => `
+              <tr>
+                <td><strong>${escapeHtml(f.offense)}</strong></td>
+                <td><span class="badge badge-${f.severity}">${escapeHtml(f.range)}</span></td>
+                <td class="small muted">${escapeHtml(f.detail)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </section>
+
+      <div class="card" style="border-color:rgba(245,158,11,0.4);background:var(--accent-amber-soft);">
+        <strong class="small" style="color:var(--accent-amber);">Skúšobná lehota pre čerstvých vodičov</strong>
+        <p class="small" style="margin:6px 0 0;">${escapeHtml(lf.noviceNote)}</p>
+      </div>
+    </div>
+  `;
+}
+
+function renderReaction(el) {
+  cleanupAcademy();
+  const best = state.reactionBestMs;
+
+  function draw() {
+    let cls = '';
+    let title = 'Klikni alebo stlač Medzerník a začni';
+    let sub = 'Keď plocha zozelenie, zareaguj (zabrzdi) čo najrýchlejšie!';
+    if (reactPhase === 'waiting') {
+      cls = 'waiting';
+      title = 'Čakaj… ešte nebrzdi!';
+      sub = 'Sleduj plochu – zozelenie v náhodnom okamihu.';
+    } else if (reactPhase === 'go') {
+      cls = 'go';
+      title = 'BRZDI TERAZ!';
+      sub = 'Klikni alebo stlač Medzerník!';
+    } else if (reactPhase === 'early') {
+      cls = 'early';
+      title = 'Príliš skoro!';
+      sub = 'Klikol si ešte pred signálom. Klikni znova pre nový pokus.';
+    } else if (reactPhase === 'done' && reactLastMs !== null) {
+      const verdict = reactLastMs < 230 ? 'Reflexy pilota F1!'
+        : reactLastMs < 300 ? 'Výborný, svižný reakčný čas.'
+        : reactLastMs < 400 ? 'Dobrý, bezpečný priemer.'
+        : 'Trochu pomalšie – skús sa plne sústrediť a klikni znova.';
+      title = `${reactLastMs} ms`;
+      sub = `${verdict} Klikni pre ďalší pokus.`;
+    }
+
+    const d50 = reactLastMs !== null ? ((50 / 3.6) * (reactLastMs / 1000)).toFixed(1).replace('.', ',') : '—';
+    const d90 = reactLastMs !== null ? ((90 / 3.6) * (reactLastMs / 1000)).toFixed(1).replace('.', ',') : '—';
+    const d130 = reactLastMs !== null ? ((130 / 3.6) * (reactLastMs / 1000)).toFixed(1).replace('.', ',') : '—';
+
+    el.innerHTML = `
+      <div class="quiz-box" style="display:grid;gap:18px;">
+        <div class="reaction-pad ${cls}" id="react-pad" role="button" tabindex="0">
+          <span class="badge badge-blue" style="margin-bottom:14px;">Trenažér reakčného času · Ovládanie: klik / Medzerník</span>
+          <div class="reaction-ms">${escapeHtml(title)}</div>
+          <p class="muted" style="margin:12px 0 0;max-width:440px;">${escapeHtml(sub)}</p>
+        </div>
+
+        <div class="grid-4">
+          <div class="stat-card"><strong>${state.reactionBestMs !== null ? `${state.reactionBestMs} ms` : '—'}</strong><span>Tvoj osobný rekord</span></div>
+          <div class="stat-card"><strong>${d50} m</strong><span>Prejdené pri 50 km/h</span></div>
+          <div class="stat-card"><strong>${d90} m</strong><span>Prejdené pri 90 km/h</span></div>
+          <div class="stat-card"><strong>${d130} m</strong><span>Prejdené pri 130 km/h</span></div>
+        </div>
+
+        <div class="card">
+          <p class="small muted" style="margin:0;">
+            <strong>Poznámka z praxe:</strong> V tomto teste presne vieš, že máš čakať na signál, preto sú časy okolo 220–320 ms. V reálnej premávke (keď ťa prekážka prekvapí a nohu musíš presunúť z plynu na brzdu) je priemerný reakčný čas okolo <strong>800 – 1 000 ms (0,8 – 1,0 s)</strong>.
+          </p>
+        </div>
+      </div>
+    `;
+
+    el.querySelector('#react-pad')?.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      trigger();
+    });
+  }
+
+  function trigger() {
+    if (reactPhase === 'idle' || reactPhase === 'early' || reactPhase === 'done') {
+      reactPhase = 'waiting';
+      draw();
+      const delay = 1400 + Math.random() * 2800;
+      reactTimer = setTimeout(() => {
+        reactPhase = 'go';
+        reactStart = performance.now();
+        draw();
+      }, delay);
+    } else if (reactPhase === 'waiting') {
+      clearTimeout(reactTimer);
+      reactTimer = null;
+      reactPhase = 'early';
+      draw();
+    } else if (reactPhase === 'go') {
+      const ms = Math.max(80, Math.round(performance.now() - reactStart));
+      reactLastMs = ms;
+      reactPhase = 'done';
+      const isNewBest = recordReactionTime(ms);
+      if (isNewBest) showToast(`Nový osobný rekord: ${ms} ms!`, 'success');
+      draw();
+    }
+  }
+
+  reactKeyHandler = (e) => {
+    if (e.code === 'Space' && !e.repeat) {
+      const modalOpen = !document.getElementById('modal-backdrop')?.classList.contains('hidden');
+      if (modalOpen) return;
+      e.preventDefault();
+      trigger();
+    }
+  };
+  document.addEventListener('keydown', reactKeyHandler);
+  draw();
 }

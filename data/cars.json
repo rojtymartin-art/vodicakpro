@@ -261,5 +261,135 @@
       "Vyššie ceny servisu, pneumatík aj poistenia",
       "Zadný náhon je citlivejší na klzkej vozovke"
     ]
+  },
+  {
+    "id": "skoda-fabia",
+    "name": "Škoda Fabia",
+    "generation": "IV (2021–2025)",
+    "category": "prve",
+    "categoryLabel": "Ideálne prvé auto",
+    "fuel": "Benzín",
+    "power": "59–81 kW (80–110 k)",
+    "consumption": "4,8 – 5,5 l / 100 km",
+    "transmission": "5° / 6° manuál / DSG",
+    "priceRange": "11 500 – 16 900 €",
+    "trunk": "380 l",
+    "assists": [
+      "Front Assist",
+      "Lane Assist",
+      "LED svetlomety",
+      "Tempomat",
+      "Asistent do kopca"
+    ],
+    "beginnerScore": 9.6,
+    "image": "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=1000&q=80&auto=format&fit=crop",
+    "summary": "Dospelý hatchback s kufrom veľkým ako Golf, nízkymi nákladmi a skvelým výhľadom.",
+    "whyBeginner": "Štvrtá generácia Fabie pôsobí na ceste mimoriadne isto, parkuje sa s ňou bez námahy a má mimoriadne nízke PZP aj servisné náklady.",
+    "pros": [
+      "Kufor 380 l – najväčší vo svojej triede",
+      "Veľmi nízke náklady na údržbu a PZP",
+      "Skvelý výhľad a jednoduché ovládanie"
+    ],
+    "cons": [
+      "Základný motor 1.0 MPI je na diaľnici slabší",
+      "Vyššie ceny novších ročníkov oproti staršej Fabii III"
+    ]
+  },
+  {
+    "id": "kia-ceed",
+    "name": "Kia Ceed",
+    "generation": "CD (2018–2024)",
+    "category": "prve",
+    "categoryLabel": "Ideálne prvé auto",
+    "fuel": "Benzín / MHEV",
+    "power": "73–118 kW (100–160 k)",
+    "consumption": "5,3 – 6,3 l / 100 km",
+    "transmission": "6° manuál / 7° DCT",
+    "priceRange": "10 500 – 18 000 €",
+    "trunk": "395 l",
+    "assists": [
+      "LKA",
+      "FCA",
+      "Zadná kamera",
+      "Tempomat",
+      "Sledovanie únavy"
+    ],
+    "beginnerScore": 9.3,
+    "image": "https://images.unsplash.com/photo-1502877338535-766e1452684a?w=1000&q=80&auto=format&fit=crop",
+    "summary": "Vyrábaná priamo pri Žiline – tichý, spoľahlivý hatchback s dlhou 7-ročnou zárukou.",
+    "whyBeginner": "Podobne ako Hyundai i30 vsádza na fyzické tlačidlá a logickú ergonómiu. Veľa jazdených kusov má ešte platnú továrenskú záruku.",
+    "pros": [
+      "Dlhá 7-ročná záruka (pri servisovaných kusoch)",
+      "Vyvážený komfortný podvozok",
+      "Kvalitný a prehľadný interiér"
+    ],
+    "cons": [
+      "Trochu menší otvor do kufra",
+      "Silnejšie verzie T-GDi majú v meste vyššiu spotrebu"
+    ]
+  },
+  {
+    "id": "vw-polo",
+    "name": "Volkswagen Polo",
+    "generation": "VI (2018–2024)",
+    "category": "mestske",
+    "categoryLabel": "Mestské",
+    "fuel": "Benzín",
+    "power": "59–70 kW (80–95 k)",
+    "consumption": "4,9 – 5,6 l / 100 km",
+    "transmission": "5° manuál / DSG",
+    "priceRange": "10 200 – 16 500 €",
+    "trunk": "351 l",
+    "assists": [
+      "Front Assist",
+      "AEB",
+      "Parkovacie senzory",
+      "ABS/ESP"
+    ],
+    "beginnerScore": 9.4,
+    "image": "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=1000&q=80&auto=format&fit=crop",
+    "summary": "Menší brat Golfu s prémiovým pocitom v kabíne a výbornou bezpečnosťou (5 hviezdičiek Euro NCAP).",
+    "whyBeginner": "Ideálna veľkosť pre tých, čo sa chcú cítiť bezpečne na diaľnici, ale denne riešia úzke parkovacie miesta na sídlisku.",
+    "pros": [
+      "Veľmi dobré odhlučnenie a jazdný komfort",
+      "Vysoká zostatková hodnota pri predaji",
+      "Ľahké riadenie a spojka"
+    ],
+    "cons": [
+      "Drahšie než technicky príbuzná Fabia či Ibiza",
+      "5-stupňová prevodovka pri slabších verziách"
+    ]
+  },
+  {
+    "id": "peugeot-208",
+    "name": "Peugeot 208 / e-208",
+    "generation": "II (2020–2025)",
+    "category": "elektro",
+    "categoryLabel": "Mestské / Elektro",
+    "fuel": "Benzín / Elektro",
+    "power": "55–100 kW (75–136 k)",
+    "consumption": "5,0 l / 15,0 kWh",
+    "transmission": "5°/6° manuál / automat",
+    "priceRange": "11 800 – 19 500 €",
+    "trunk": "311 l",
+    "assists": [
+      "Čítanie značiek",
+      "Active Safety Brake",
+      "180° kamera",
+      "Lane Assist"
+    ],
+    "beginnerScore": 8.7,
+    "image": "https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=1000&q=80&auto=format&fit=crop",
+    "summary": "Výrazný mestský dizajn s dostupnou elektrickou verziou e-208 a digitálnym kokpitom.",
+    "whyBeginner": "Elektrická verzia e-208 patrí medzi cenovo najdostupnejšie štýlové elektromobily na prvé roky v meste a okolí – bez radenia a s nízkym servisom.",
+    "pros": [
+      "Moderný vzhľad zvonku aj zvnútra",
+      "Dostupná a svižná elektrická verzia e-208",
+      "Výborná manévrovateľnosť v meste"
+    ],
+    "cons": [
+      "Menší volant (i-Cockpit) nemusí sadnúť každému",
+      "Pri benzíne 1.2 PureTech treba dôkladne overiť stav rozvodového remeňa"
+    ]
   }
 ]

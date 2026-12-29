@@ -1,7 +1,8 @@
 import { CONFIG } from '../config.js';
-import { state, addXp, recordMistake, clearMistake, addHistoryEntry, updateState } from '../state.js';
-import { escapeHtml, showToast, openModal, closeModal } from '../ui.js';
+import { state, addXp, recordMistake, clearMistake, addHistoryEntry, updateState, recordCategoryAnswer } from '../state.js';
+import { escapeHtml, showToast, openModal, closeModal, postToEndpoint } from '../ui.js';
 import { renderSignSvg, renderIntersectionSvg } from '../svg.js';
+import { setAcademySignMode, setAcademyLightMode, setAcademyTab } from './academy.js';
 
 let session = null;
 let timerId = null;
@@ -95,6 +96,44 @@ export function renderQuiz(container, data) {
         </div>
       </div>
 
+
+      <div class="card" style="margin-top:22px;">
+        <div class="section-head" style="margin-bottom:14px;">
+          <div>
+            <h3 style="margin:0;">Precvičiť podľa okruhu</h3>
+            <p class="small muted">Vyber si konkrétnu tému a sleduj svoju úspešnosť.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          ${[...new Set(data.questions.map((q) => q.category))].map((cat) => {
+            const count = data.questions.filter((q) => q.category === cat).length;
+            const st = state.categoryStats[cat];
+            const pct = st && st.total ? Math.round((st.right / st.total) * 100) : null;
+            return `
+              <button type="button" class="card card-hover" style="text-align:left;cursor:pointer;background:var(--bg-page);display:grid;gap:8px;" data-start-cat="${escapeHtml(cat)}">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <strong class="small">${escapeHtml(cat)}</strong>
+                  <span class="badge ${pct === null ? '' : pct >= 80 ? 'badge-emerald' : 'badge-amber'}">${pct === null ? `${count} ot.` : `${pct} % (${count} ot.)`}</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:${pct ?? 0}%;"></div></div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
+        <div>
+          <strong class="small">Interaktívne mini-kvízy z Akadémie</strong>
+          <div class="small muted">Rýchly vizuálny tréning značiek, kontroliek a križovatiek.</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-ghost btn-sm" id="q-jump-signs">Kvíz na značky</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="q-jump-lights">Kvíz na kontrolky</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="q-jump-react">Reakčný čas</button>
+        </div>
+      </div>
+
       <div class="ad-slot" data-ad-slot="quiz-bottom" style="margin-top:24px;">
         <div>
           <div class="ad-label">Partner</div>
@@ -120,6 +159,18 @@ export function renderQuiz(container, data) {
       startSession(mode, data, container);
     });
   });
+
+  container.querySelectorAll('[data-start-cat]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.getAttribute('data-start-cat');
+      const list = data.questions.filter((q) => q.category === cat);
+      startSession('training', data, container, list);
+    });
+  });
+
+  container.querySelector('#q-jump-signs')?.addEventListener('click', () => { setAcademySignMode('quiz'); location.hash = '#akademia'; });
+  container.querySelector('#q-jump-lights')?.addEventListener('click', () => { setAcademyLightMode('quiz'); location.hash = '#akademia'; });
+  container.querySelector('#q-jump-react')?.addEventListener('click', () => { setAcademyTab('reaction'); location.hash = '#akademia'; });
 }
 
 function startSession(mode, data, container, customList = null) {
@@ -297,10 +348,14 @@ function renderActiveQuestion(container, data) {
       <input type="text" class="input" id="report-text" placeholder="Napr. preklep alebo zastarané znenie…" />
       <button type="button" class="btn btn-primary btn-block" id="report-send" style="margin-top:12px;">Odoslať hlásenie</button>
     `);
-    document.getElementById('report-send')?.addEventListener('click', () => {
+    document.getElementById('report-send')?.addEventListener('click', async () => {
       const note = document.getElementById('report-text')?.value.trim();
       if (!note) return;
-      updateState({ bugReports: [...state.bugReports, { qId: q.id, note, date: new Date().toISOString() }] });
+      const payload = { qId: q.id, note, date: new Date().toISOString() };
+      if (CONFIG.links.bugReportEndpoint) {
+        await postToEndpoint(CONFIG.links.bugReportEndpoint, payload);
+      }
+      updateState({ bugReports: [...state.bugReports, payload] });
       closeModal();
       showToast('Ďakujeme, hlásenie bolo uložené.');
     });
@@ -326,11 +381,17 @@ function finishSession(container, data) {
   let earned = 0;
   let maxPts = 0;
   const wrongQs = [];
+  const catBreakdown = {};
 
   session.questions.forEach((q, i) => {
     maxPts += q.points;
-    if (session.answers[i] === q.correct) {
+    const isRight = session.answers[i] === q.correct;
+    recordCategoryAnswer(q.category, isRight);
+    if (!catBreakdown[q.category]) catBreakdown[q.category] = { earned: 0, max: 0 };
+    catBreakdown[q.category].max += q.points;
+    if (isRight) {
       earned += q.points;
+      catBreakdown[q.category].earned += q.points;
       clearMistake(q.id);
     } else {
       wrongQs.push(q);
@@ -343,7 +404,7 @@ function finishSession(container, data) {
   const elapsedSec = Math.max(1, Math.round((Date.now() - session.startedAt) / 1000));
 
   session.finished = true;
-  session.result = { earned, maxPts, percent, passed, wrongQs, elapsedSec };
+  session.result = { earned, maxPts, percent, passed, wrongQs, elapsedSec, catBreakdown };
 
   addXp(passed ? 50 : 15);
   addHistoryEntry({
@@ -434,6 +495,19 @@ function renderResult(container, data) {
             <a href="#vodic" class="btn btn-ghost btn-sm">Otvoriť Pre vodiča →</a>
           </div>
         ` : ''}
+
+        <div class="card" style="margin-top:18px;">
+          <h3 style="margin-bottom:12px;">Rozpis bodov podľa okruhov</h3>
+          ${Object.entries(r.catBreakdown || {}).map(([cat, v]) => {
+            const p = v.max ? Math.round((v.earned / v.max) * 100) : 0;
+            return `
+              <div class="cat-bar-row">
+                <div class="cat-bar-head"><span>${escapeHtml(cat)}</span><strong>${v.earned} / ${v.max} b (${p} %)</strong></div>
+                <div class="progress-bar"><div class="progress-fill" style="width:${p}%;"></div></div>
+              </div>
+            `;
+          }).join('')}
+        </div>
 
         <h3 style="margin:26px 0 12px;">Prehľad odpovedí</h3>
         <div style="display:grid;gap:10px;">

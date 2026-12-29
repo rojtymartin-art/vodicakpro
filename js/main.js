@@ -1,8 +1,8 @@
 import { CONFIG } from './config.js';
 import { loadAllData } from './data.js';
-import { initGlobalUi, syncProVisibility, openDrawer, closeDrawer, closeModal } from './ui.js';
+import { initGlobalUi, syncProVisibility, openDrawer, closeDrawer, closeModal, showToast } from './ui.js';
 import { renderHome } from './modules/home.js';
-import { renderAcademy } from './modules/academy.js';
+import { renderAcademy, cleanupAcademy } from './modules/academy.js';
 import { renderGarage } from './modules/garage.js';
 import { renderQuiz, cleanupQuiz } from './modules/quiz.js';
 import { renderDriver } from './modules/driver.js';
@@ -67,6 +67,7 @@ function getRoute() {
 function renderRoute() {
   if (!appData) return;
   cleanupQuiz();
+  cleanupAcademy();
   closeDrawer();
   closeModal();
 
@@ -114,4 +115,26 @@ async function init() {
   }
 }
 
+function initPwa() {
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+  let deferredPrompt = null;
+  const installBtn = document.getElementById('pwa-install-btn');
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn?.classList.remove('hidden');
+  });
+  installBtn?.addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    if (outcome === 'accepted') showToast('VodičákPro bol pridaný na plochu!');
+    deferredPrompt = null;
+    installBtn.classList.add('hidden');
+  });
+}
+
+initPwa();
 init();

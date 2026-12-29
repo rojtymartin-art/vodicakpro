@@ -1,0 +1,85 @@
+{
+  "limits": [
+    {
+      "place": "Obytná, pešia a školská zóna",
+      "speed": "20 km/h",
+      "color": "blue",
+      "note": "Chodci môžu využívať celú šírku cesty. Zvýšená pozornosť kvôli deťom."
+    },
+    {
+      "place": "Obec (štandardne)",
+      "speed": "50 km/h",
+      "color": "emerald",
+      "note": "Platí od značky začiatku obce po značku konca obce, ak nie je upravené inak."
+    },
+    {
+      "place": "Diaľnica v obci",
+      "speed": "90 km/h",
+      "color": "emerald",
+      "note": "Na úseku diaľnice prechádzajúcom obcou (ak značka neurčí inú hodnotu)."
+    },
+    {
+      "place": "Mimo obce",
+      "speed": "90 km/h",
+      "color": "amber",
+      "note": "Bežná cesta I., II. a III. triedy mimo zastavaného územia."
+    },
+    {
+      "place": "Diaľnica a rýchlostná cesta",
+      "speed": "130 km/h",
+      "color": "red",
+      "note": "Pre osobné autá do 3,5 t. Minimálna povolená rýchlosť jazdy je 80 km/h (v obci 65 km/h)."
+    },
+    {
+      "place": "Železničné priecestie (50 m pred)",
+      "speed": "30 km/h",
+      "color": "amber",
+      "note": "Pri blikajúcom bielom svetle najviac 50 km/h."
+    }
+  ],
+  "fines": [
+    {
+      "offense": "Držanie mobilu v ruke počas jazdy",
+      "range": "do 150 €",
+      "severity": "amber",
+      "detail": "V správnom konaní do 300 € a možný zákaz činnosti. Povolené je len hands-free."
+    },
+    {
+      "offense": "Nezapnutý bezpečnostný pás",
+      "range": "50 €",
+      "severity": "amber",
+      "detail": "Platí pre vodiča aj každého spolujazdca (vrátane zadných sedadiel)."
+    },
+    {
+      "offense": "Jazda na červenú",
+      "range": "100 – 300 €",
+      "severity": "red",
+      "detail": "Patrí medzi závažné porušenia pravidiel cestnej premávky."
+    },
+    {
+      "offense": "Prekročenie rýchlosti v obci o 21–30 km/h",
+      "range": "100 – 200 €",
+      "severity": "amber",
+      "detail": "Vyššie prekročenie (nad 50 km/h v obci) znamená vysokú pokutu až do 800 € a zákaz šoférovania."
+    },
+    {
+      "offense": "Nedanie prednosti chodcovi na priechode",
+      "range": "50 – 150 €",
+      "severity": "red",
+      "detail": "V prípade ohrozenia chodca ide o závažné porušenie pravidiel."
+    },
+    {
+      "offense": "Alkohol za volantom (SR = nulová tolerancia)",
+      "range": "200 – 1 000 € + zákaz",
+      "severity": "red",
+      "detail": "Nad 1 promile ide o trestný čin ohrozenia pod vplyvom návykovej látky."
+    },
+    {
+      "offense": "Chýbajúca povinná výbava / lekárnička",
+      "range": "do 50 €",
+      "severity": "blue",
+      "detail": "Skontroluj reflexnú vestu v kabíne, trojuholník a sadu na opravu defektu."
+    }
+  ],
+  "noviceNote": "Čerství vodiči skupiny B majú prvé 2 roky prísnejší režim (skúšobná lehota): pri dvoch závažných priestupkoch do 12 mesiacov nasleduje povinné doškoľovanie a preskúšanie z pravidiel aj jazdy. Uvedené sumy sú orientačné a v blokovom vs. správnom konaní sa môžu líšiť."
+}

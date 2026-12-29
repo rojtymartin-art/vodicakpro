@@ -1,0 +1,102 @@
+[
+  {
+    "id": "spring",
+    "season": "Jar",
+    "months": "Marec – Máj",
+    "badge": "Po zime",
+    "color": "emerald",
+    "items": [
+      {
+        "title": "Prezutie na letné pneumatiky",
+        "note": "Keď denné teploty stabilne prekročia 7 °C. Skontroluj hĺbku dezénu (min. 1,6 mm, odporúčané aspoň 3 mm)."
+      },
+      {
+        "title": "Dôkladné umytie auta a podvozku",
+        "note": "Odstráň zvyšky zimnej posypovej soli, ktorá urýchľuje koróziu."
+      },
+      {
+        "title": "Výmena stieračov a letnej zmesi",
+        "note": "Zimné škrabanie námrazy často poškodí gumičky. Doplň letnú zmes do ostrekovačov."
+      },
+      {
+        "title": "Kontrola bŕzd a geometrie",
+        "note": "Zimné výtlky môžu rozhodiť geometriu (auto ťahá do strany alebo nerovnomerne derie pneu)."
+      }
+    ]
+  },
+  {
+    "id": "summer",
+    "season": "Leto",
+    "months": "Jún – August",
+    "badge": "Teplo & dovolenky",
+    "color": "amber",
+    "items": [
+      {
+        "title": "Kontrola a dezinfekcia klimatizácie",
+        "note": "Vymeň kabínový filter, ak z ventilácie cítiť zápach alebo slabšie fúka."
+      },
+      {
+        "title": "Tlak v pneumatikách pri plnom aute",
+        "note": "Pred dlhou cestou s kuframi dofúkaj pneu podľa štítku pre plne naložené vozidlo (šetríš palivo)."
+      },
+      {
+        "title": "Hladina chladiacej kvapaliny a oleja",
+        "note": "V horúčavách a kolónach dostáva chladenie motora najviac zabrať."
+      },
+      {
+        "title": "Slnečná clona a voda v aute",
+        "note": "V lete sa interiér rozpáli na vyše 60 °C – nikdy nenechávaj v aute ľudí ani zvieratá."
+      }
+    ]
+  },
+  {
+    "id": "autumn",
+    "season": "Jeseň",
+    "months": "September – November",
+    "badge": "Príprava na zimu",
+    "color": "blue",
+    "items": [
+      {
+        "title": "Prezutie na zimné pneumatiky",
+        "note": "Na Slovensku sú povinné pri súvislej vrstve snehu, ľadu alebo námrazy. Minimum dezénu je 3 mm."
+      },
+      {
+        "title": "Nemrznúca zmes do ostrekovačov",
+        "note": "Vymeň letnú zmes ešte pred prvými mrazmi (aspoň do −20 °C), aby nepraskla nádržka."
+      },
+      {
+        "title": "Kontrola a nastavenie svetiel",
+        "note": "Dni sa krátia a prichádzajú hmly. Over všetky žiarovky a nechaj skontrolovať sklon svetlometov."
+      },
+      {
+        "title": "Test autobatérie",
+        "note": "Slabá batéria, ktorá v lete ešte štartovala, môže pri −5 °C ráno zlyhať."
+      }
+    ]
+  },
+  {
+    "id": "winter",
+    "season": "Zima",
+    "months": "December – Február",
+    "badge": "Mráz & sneh",
+    "color": "red",
+    "items": [
+      {
+        "title": "Očistenie celého auta od snehu",
+        "note": "Nielen priezor na čelnom skle – očisti aj strechu, svetlá, spätné zrkadlá a EČV."
+      },
+      {
+        "title": "Ošetrenie gumových tesnení dverí",
+        "note": "Silikónový olej alebo jelení loj zabráni primrznutiu dverí po daždi a mraze."
+      },
+      {
+        "title": "Zimná výbava v kufri",
+        "note": "Škrabka, metlička, štartovacie káble, teplé rukavice a pri ceste do hôr aj snehové reťaze."
+      },
+      {
+        "title": "Jemná jazda a dlhší odstup",
+        "note": "Brzdná dráha na snehu a ľade je 3- až 6-krát dlhšia. Prvý kilometer zohrievaj motor plynulou jazdou."
+      }
+    ]
+  }
+]

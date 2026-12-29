@@ -6,6 +6,22 @@
   <title>VodičákPro – Moderná príprava na vodičák</title>
   <meta name="description" content="Sprav vodičák na prvý pokus. Dopravné značky, kontrolky, animované križovatky, simulátor skúšky MV SR, prehľad áut a kalkulačky." />
   <meta name="theme-color" content="#090b10" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="VodičákPro" />
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="sk_SK" />
+  <meta property="og:title" content="VodičákPro – Sprav vodičák na prvý pokus" />
+  <meta property="og:description" content="24 dopravných značiek, svietiaci kokpit, 8 animovaných križovatiek, trenažér reakčného času, 12 reálnych áut, 4 kalkulačky a simulátor skúšky MV SR." />
+  <meta property="og:url" content="https://rojtymartin-art.github.io/vodicakpro/" />
+  <meta property="og:image" content="https://rojtymartin-art.github.io/vodicakpro/assets/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="VodičákPro – Moderná príprava na vodičák" />
+  <meta name="twitter:description" content="Dopravné značky, kontrolky, animované križovatky, reálne autá, kalkulačky a simulátor skúšky MV SR." />
+  <meta name="twitter:image" content="https://rojtymartin-art.github.io/vodicakpro/assets/og-cover.png" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -29,6 +45,7 @@
       <nav class="desktop-nav" id="desktop-nav" aria-label="Hlavná navigácia"></nav>
 
       <div class="header-actions">
+        <button class="btn btn-ghost btn-sm hidden hide-mobile" id="pwa-install-btn" type="button">⬇ Appka</button>
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="Prepnúť svetlý a tmavý režim" title="Prepnúť režim"></button>
         <a href="#profil" class="btn btn-ghost btn-sm hide-mobile" id="header-profile-btn">Profil</a>
         <a href="#testy" class="btn btn-primary btn-sm hide-mobile">Spustiť testy</a>
@@ -115,6 +132,9 @@
       <button type="button" class="btn btn-primary btn-sm" id="cookie-accept">Rozumiem</button>
     </div>
   </div>
+
+  <!-- Tlačidlo späť hore -->
+  <button type="button" class="back-top hidden" id="back-to-top" aria-label="Späť hore" title="Späť hore">↑</button>
 
   <!-- Toast notifikácie -->
   <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
