@@ -1,0 +1,74 @@
+[
+  {
+    "id": "chk-1",
+    "group": "Pred nasadnutím",
+    "title": "Obhliadka okolo auta a pneumatík",
+    "note": "Skontroluj, či nie je prázdna pneumatika alebo poškodené svetlo. Minimum dezénu: 1,6 mm (leto), 3 mm (zima)."
+  },
+  {
+    "id": "chk-2",
+    "group": "Pred nasadnutím",
+    "title": "Čistota skiel, zrkadiel a svetiel",
+    "note": "Najmä v daždi a v zime musíš mať čistý výhľad všetkými smermi a nezakryté EČV."
+  },
+  {
+    "id": "chk-3",
+    "group": "Pred nasadnutím",
+    "title": "Povinná výbava v aute",
+    "note": "Výstražný trojuholník, reflexná vesta (v dosahu z kabíny!), autolekárnička a rezerva/sada na opravu defektu."
+  },
+  {
+    "id": "chk-4",
+    "group": "Pred nasadnutím",
+    "title": "Doklady pri sebe",
+    "note": "Vodičský preukaz (na skúške občiansky), malý techničák (OE časť I), potvrdenie PZP."
+  },
+  {
+    "id": "chk-5",
+    "group": "V kabíne pred štartom",
+    "title": "Nastavenie sedadla a opierky hlavy",
+    "note": "Pri plnom zošliapnutí spojky musí zostať ľavá noha mierne pokrčená."
+  },
+  {
+    "id": "chk-6",
+    "group": "V kabíne pred štartom",
+    "title": "Spätné zrkadlá (vnútorné aj bočné)",
+    "note": "V bočných zrkadlách máš vidieť len úzky pás vlastného auta (cca 10–15 %), zvyšok patrí ceste."
+  },
+  {
+    "id": "chk-7",
+    "group": "V kabíne pred štartom",
+    "title": "Bezpečnostný pás a zatvorené dvere",
+    "note": "Over, že sú pripútaní všetci na palube a na palubovke nesvieti ikona otvorených dverí."
+  },
+  {
+    "id": "chk-8",
+    "group": "V kabíne pred štartom",
+    "title": "Kontrolky po naštartovaní",
+    "note": "Po naštartovaní musia zhasnúť všetky červené aj oranžové výstražné kontrolky."
+  },
+  {
+    "id": "chk-9",
+    "group": "Pod kapotou",
+    "title": "Motorový olej (mierka a viečko)",
+    "note": "Meria sa na rovnom povrchu – hladina musí byť medzi ryskami MIN a MAX."
+  },
+  {
+    "id": "chk-10",
+    "group": "Pod kapotou",
+    "title": "Chladiaca kvapalina",
+    "note": "Hladina medzi MIN a MAX. Nikdy ju neotváraj, keď je motor horúci."
+  },
+  {
+    "id": "chk-11",
+    "group": "Pod kapotou",
+    "title": "Kvapalina do ostrekovačov",
+    "note": "Zvyčajne modré viečko so symbolom skla a trysky. V zime použi nemrznúcu zmes."
+  },
+  {
+    "id": "chk-12",
+    "group": "Pod kapotou",
+    "title": "Brzdová kvapalina a svetlá",
+    "note": "Pred jazdou vedieť prepnúť stretávacie, diaľkové, hmlovky a výstražné svetlá."
+  }
+]

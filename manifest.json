@@ -1,0 +1,17 @@
+{
+  "name": "VodičákPro – Príprava na vodičák",
+  "short_name": "VodičákPro",
+  "description": "Moderná slovenská aplikácia na prípravu na vodičský preukaz, dopravné značky, kontrolky a prehľad áut.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090b10",
+  "theme_color": "#090b10",
+  "lang": "sk",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

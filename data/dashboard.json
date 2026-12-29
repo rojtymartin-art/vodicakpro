@@ -1,0 +1,114 @@
+[
+  {
+    "id": "oil",
+    "name": "Nízky tlak oleja",
+    "severity": "red",
+    "sevLabel": "Okamžite zastav",
+    "meaning": "Motor nemá dostatočné mazanie. Hrozí jeho nenávratné zadretie v priebehu desiatok sekúnd.",
+    "action": "Okamžite bezpečne zastav, vypni motor a skontroluj hladinu oleja. Ak je hladina v poriadku, pokračuj len na odťahovke."
+  },
+  {
+    "id": "temp",
+    "name": "Prehriatie motora",
+    "severity": "red",
+    "sevLabel": "Okamžite zastav",
+    "meaning": "Teplota chladiacej kvapaliny prekročila bezpečnú hranicu.",
+    "action": "Bezpečne odstav vozidlo a vypni motor. Nikdy neotváraj viečko chladiča za horúca – hrozí obarenie parou!"
+  },
+  {
+    "id": "brake",
+    "name": "Brzdový systém",
+    "severity": "red",
+    "sevLabel": "Okamžite zastav",
+    "meaning": "Zatiahnutá parkovacia brzda, nízka hladina brzdovej kvapaliny alebo porucha bŕzd.",
+    "action": "Najprv over, či je ručná brzda úplne uvoľnená. Ak kontrolka svieti ďalej, nejazdi a zavolaj servis."
+  },
+  {
+    "id": "battery",
+    "name": "Dobíjanie batérie",
+    "severity": "red",
+    "sevLabel": "Okamžite zastav",
+    "meaning": "Batéria sa počas jazdy nedobíja (porucha alternátora alebo prasknutý remeň).",
+    "action": "Vypni zbytočné spotrebiče (klíma, rádio) a čo najskôr bezpečne zastav – motor môže zhasnúť."
+  },
+  {
+    "id": "airbag",
+    "name": "Porucha airbagov",
+    "severity": "red",
+    "sevLabel": "Kritické upozornenie",
+    "meaning": "Systém airbagov hlási chybu a pri nehode sa nemusí aktivovať.",
+    "action": "Auto je pojazdné, no s nižšou pasívnou bezpečnosťou. Čo najskôr navštív servis."
+  },
+  {
+    "id": "seatbelt",
+    "name": "Nezapnutý pás",
+    "severity": "red",
+    "sevLabel": "Okamžite vyrieš",
+    "meaning": "Vodič alebo spolujazdec nemá zapnutý bezpečnostný pás.",
+    "action": "Pripútaj sa pred rozjazdom alebo presuň ťažký predmet z predného sedadla."
+  },
+  {
+    "id": "check-engine",
+    "name": "Porucha motora",
+    "severity": "amber",
+    "sevLabel": "Skontroluj / servis",
+    "meaning": "Riadiaca jednotka zaznamenala chybu v spaľovaní, emisiách alebo snímačoch.",
+    "action": "Ak len svieti, objednaj sa čoskoro na diagnostiku. Ak bliká, okamžite spomaľ a zastav."
+  },
+  {
+    "id": "abs",
+    "name": "Systém ABS",
+    "severity": "amber",
+    "sevLabel": "Skontroluj / servis",
+    "meaning": "Neaktívny protiblokovací systém bŕzd. Bežné brzdy stále fungujú.",
+    "action": "Brzdi plynulejšie a udržiavaj väčší odstup, najmä na mokre a snehu."
+  },
+  {
+    "id": "esp",
+    "name": "Stabilizácia ESP",
+    "severity": "amber",
+    "sevLabel": "Informácia / servis",
+    "meaning": "Blikanie znamená aktívnu pomoc proti šmyku. Trvalé svietenie znamená vypnutie alebo poruchu.",
+    "action": "Pri blikaní uber plyn. Pri trvalom svietení over, či si ho omylom nevypol."
+  },
+  {
+    "id": "tpms",
+    "name": "Tlak v pneumatikách",
+    "severity": "amber",
+    "sevLabel": "Skontroluj",
+    "meaning": "Jedna alebo viac pneumatík stratilo tlak (defekt alebo pokles teploty).",
+    "action": "Zastav na najbližšej čerpacej stanici a dofúkaj kolesá podľa štítku na stĺpiku dverí."
+  },
+  {
+    "id": "fuel",
+    "name": "Nízke palivo",
+    "severity": "amber",
+    "sevLabel": "Skontroluj",
+    "meaning": "V nádrži zostáva rezerva (zvyčajne na 50–100 km).",
+    "action": "Natankuj pri najbližšej príležitosti. Jazda do sucha môže poškodiť čerpadlo."
+  },
+  {
+    "id": "fog-rear",
+    "name": "Zadné hmlovky",
+    "severity": "amber",
+    "sevLabel": "Aktívna funkcia",
+    "meaning": "Zapnuté zadné hmlové svetlo (silné červené svetlo).",
+    "action": "Používaj len za hustej hmly, sneženia alebo dažďa. V kolóne ho vypni."
+  },
+  {
+    "id": "low-beam",
+    "name": "Stretávacie svetlá",
+    "severity": "green",
+    "sevLabel": "Aktívna funkcia",
+    "meaning": "Zapnuté hlavné stretávacie (tlmené) svetlomety.",
+    "action": "Bežný prevádzkový stav za zníženej viditeľnosti, v noci alebo v tuneli."
+  },
+  {
+    "id": "high-beam",
+    "name": "Diaľkové svetlá",
+    "severity": "blue",
+    "sevLabel": "Aktívna funkcia",
+    "meaning": "Zapnuté diaľkové svetlomety s dlhým dosvitom.",
+    "action": "Včas ich prepni na stretávacie pri protiidúcom vozidle alebo v osvetlenej obci."
+  }
+]

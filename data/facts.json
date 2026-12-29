@@ -1,0 +1,82 @@
+[
+  {
+    "id": "seatbelt-volvo",
+    "tag": "História",
+    "readTime": "2 min",
+    "title": "Trojbodový pás zachránil milióny životov – Volvo ho dalo svetu zadarmo",
+    "image": "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=1000&q=80&auto=format&fit=crop",
+    "excerpt": "Inžinier Nils Bohlin ho patentoval v roku 1959, no automobilka nechala patent otvorený aj pre konkurenciu.",
+    "body": "Dovtedy mali autá len dvojbodové brušné pásy, ktoré pri silnom náraze nedokázali ochrániť hornú časť tela a vnútorné orgány. Švédsky inžinier Nils Bohlin prišiel s riešením tvaru písmena V, ktoré jedným kliknutím upevní hrudník aj panvu. Volvo sa vzdalo licenčných poplatkov, pretože bezpečnosť považovalo za dôležitejšiu než exkluzívny zisk.",
+    "takeaway": "Aj pri náraze v rýchlosti 50 km/h pôsobí na nepripútané telo sila porovnateľná s pádom z tretieho poschodia. Pás zapínaj vždy, aj na 500-metrovú trasu."
+  },
+  {
+    "id": "reaction-distance",
+    "tag": "Fyzika",
+    "readTime": "2 min",
+    "title": "Pri 90 km/h prejdeš 25 metrov ešte skôr, než sa noha dotkne brzdy",
+    "image": "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1000&q=80&auto=format&fit=crop",
+    "excerpt": "Priemerný reakčný čas bdelého vodiča je okolo jednej sekundy. Unavený človek potrebuje takmer dvojnásobok.",
+    "body": "Auto v rýchlosti 90 km/h prekoná presne 25 metrov každú sekundu. Počas toho, ako oči zaregistrujú prekážku, mozog ju vyhodnotí a svaly presunú pravú nohu z plynu na brzdu, vozidlo stále letí plnou rýchlosťou. Až potom začína samotná brzdná dráha, ktorá rastie so štvorcom rýchlosti.",
+    "takeaway": "Zvýšenie rýchlosti v obci z 50 na 60 km/h pôsobí ako drobnosť, no v momente, keď auto idúce 50 km/h už stojí, auto idúce 60 km/h stále ide vyše 38 km/h."
+  },
+  {
+    "id": "roundabout-myths",
+    "tag": "Prax",
+    "readTime": "3 min",
+    "title": "Kruhový objazd bez značky „Daj prednosť“? Áno, existuje",
+    "image": "https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=1000&q=80&auto=format&fit=crop",
+    "excerpt": "Samotná modrá okrúhla značka kruhového objazdu neurčuje prednosť – platí pravidlo pravej ruky.",
+    "body": "Na Slovensku sú takmer všetky kruhové objazdy doplnené značkou „Daj prednosť v jazde“ alebo „Stoj, daj prednosť v jazde“, preto majú vozidlá v kruhu prednosť. Ak by však táto dodatková značka chýbala, platí pravidlo pravej ruky a prednosť má vozidlo vchádzajúce dnu.",
+    "takeaway": "Smerovku vpravo zapínaj vždy pri výjazde z kruhového objazdu – pri vjazde sa podľa slovenských pravidiel smerovka nedáva."
+  },
+  {
+    "id": "abs-on-ice",
+    "tag": "Technika",
+    "readTime": "2 min",
+    "title": "Prečo ti brzdový pedál pri ABS kope do nohy – a prečo ho nesmieš pustiť",
+    "image": "https://images.unsplash.com/photo-1477601263568-180e2c6d046e?w=1000&q=80&auto=format&fit=crop",
+    "excerpt": "ABS nie je určené len na skrátenie dráhy, jeho hlavnou úlohou je udržať auto ovládateľné.",
+    "body": "Zablokované kolesá pri panickom brzdení sa šmýkajú ako sane a auto nereaguje na točenie volantom. Systém ABS až niekoľkokrát za sekundu uvoľní a znovu stlačí brzdný tlak, čo cítiš ako výrazné vibrovanie a hlasné chrapčanie. Mnohí začiatočníci sa zľaknú a nohu z brzdy zložia – čo je najväčšia chyba.",
+    "takeaway": "Pri núdzovom brzdení zošliapni brzdu aj spojku naplno, ignoruj vibrácie pedála a volantom sa vyhni prekážke."
+  },
+  {
+    "id": "phone-blindness",
+    "tag": "Psychológia",
+    "readTime": "2 min",
+    "title": "5 sekúnd na displeji pri 130 km/h = takmer dve futbalové ihriská naslepo",
+    "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=1000&q=80&auto=format&fit=crop",
+    "excerpt": "Aj krátke prečítanie správy znamená desiatky metrov bez akejkoľvek kontroly nad situáciou.",
+    "body": "Pri diaľničnej rýchlosti 130 km/h prejde auto 36 metrov za sekundu. Päťsekundový pohľad na notifikáciu znamená približne 180 metrov jazdy so zavretými očami. Navyše mozog potrebuje ďalšie sekundy, aby si po návrate pohľadu na cestu znova vyhodnotil vzdialenosti.",
+    "takeaway": "Navigáciu a hudbu nastav vždy pred rozjazdom. Telefón prepni do režimu „Počas šoférovania“ a ulož ho do pevného držiaka."
+  },
+  {
+    "id": "aquaplaning",
+    "tag": "Bezpečnosť",
+    "readTime": "3 min",
+    "title": "Aquaplaning: keď tvoje auto stratí kontakt s asfaltom",
+    "image": "https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?w=1000&q=80&auto=format&fit=crop",
+    "excerpt": "V silnom daždi už pri 80 km/h nemusí pneumatika stíhať odvádzať vodu spod dezénu.",
+    "body": "Ak sa pred pneumatikou nahromadí vodný klin rýchlejšie, než ho drážky dezénu stihnú vytlačiť do strán, koleso sa doslova nadvihne na tenký film vody. Volant zrazu nápadne zľahne a auto nereaguje. Najčastejšou príčinou je vysoká rýchlosť, vyjazdené koľaje a zjazdený dezén (minimum letné 1,6 mm, zimné 3 mm).",
+    "takeaway": "Pri aquaplaningu prudko nebrzdi a netoč volantom. Plynulo uber plyn, zošliapni spojku a drž volant rovno, kým kolesá znova nezaberú."
+  },
+  {
+    "id": "road-signs-shapes",
+    "tag": "Dizajn",
+    "readTime": "2 min",
+    "title": "Prečo je značka STOP osemuholník a „Daj prednosť“ obrátený trojuholník",
+    "image": "https://images.unsplash.com/photo-1506521781263-d8422e82f27a?w=1000&q=80&auto=format&fit=crop",
+    "excerpt": "Tvary dopravných značiek nie sú náhoda – majú fungovať aj vtedy, keď sú zasnežené alebo otočené chrbtom.",
+    "body": "Osemuholník a trojuholník špicom nadol sú jediné dva tvary v európskom systéme, ktoré používa výhradne jedna konkrétna značka. Vďaka tomu ich vodič bezpečne spozná aj zozadu na križovatke alebo v zime, keď je predná plocha pokrytá snehom.",
+    "takeaway": "Pri príchode na neznámu križovatku sleduj aj zadné strany značiek na vedľajších uliciach – potvrdia ti, kto má prednosť."
+  },
+  {
+    "id": "zipper-merge",
+    "tag": "Prax",
+    "readTime": "2 min",
+    "title": "Zipsovanie na konci pruhu nie je predbiehanie, ale povinnosť",
+    "image": "https://images.unsplash.com/photo-1494515843206-f3117d3f51b7?w=1000&q=80&auto=format&fit=crop",
+    "excerpt": "Včasné zaradenie 500 metrov pred zúžením zbytočne predlžuje kolónu a upcháva križovatky za vami.",
+    "body": "Pri súbežnej jazde a zbiehaní dvoch pruhov do jedného má vodič v priebežnom pruhu povinnosť umožniť striedavé zaradenie vozidlu z končiaceho pruhu – presne v pomere 1:1 ako zuby na zipse. Ideálne je využiť končiaci pruh až po zúženie a plynulo sa zaradiť.",
+    "takeaway": "Pri zipsovaní nechaj pred sebou dostatočný odstup a pusti vždy jedno auto. Premávka sa tak hýbe rýchlejšie pre všetkých."
+  }
+]

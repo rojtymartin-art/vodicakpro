@@ -1,0 +1,66 @@
+{
+  "police": [
+    {
+      "id": "pol-side",
+      "title": "Voľno (bokom k tebe)",
+      "badge": "Choď",
+      "color": "emerald",
+      "desc": "Policajt stojí bokom (s upaženými alebo pripaženými rukami). Pre smery, ku ktorým je otočený bokom, platí „Voľno“.",
+      "note": "Môžeš ísť rovno, odbočiť vpravo alebo vľavo (pri dodržaní prednosti protiidúcim a chodcom)."
+    },
+    {
+      "id": "pol-stop",
+      "title": "Stoj (čelom alebo chrbtom)",
+      "badge": "Stoj",
+      "color": "red",
+      "desc": "Policajt je k tebe otočený čelom alebo chrbtom. Pre tvoj smer platí prísne „Stoj“.",
+      "note": "Zastav pred hranicou križovatky alebo pred priečnou čiarou a čakaj na zmenu pokynu."
+    },
+    {
+      "id": "pol-attention",
+      "title": "Pozor! (zdvihnutá pravá ruka)",
+      "badge": "Pozor",
+      "color": "amber",
+      "desc": "Vztyčená pravá ruka (často so smerovkou a písknutím) znamená zmenu predchádzajúceho pokynu.",
+      "note": "Pre tých, čo idú, znamená zastaviť. Pre tých, čo stoja, znamená pripraviť sa na jazdu."
+    }
+  ],
+  "tram": [
+    {
+      "id": "tram-stop",
+      "title": "Stoj",
+      "lights": [
+        "tl",
+        "tr"
+      ],
+      "desc": "Svietia dve horné krajné biele šošovky – električka musí zastaviť."
+    },
+    {
+      "id": "tram-straight",
+      "title": "Jazda rovno",
+      "lights": [
+        "tm",
+        "bm"
+      ],
+      "desc": "Svieti horná stredná a dolná stredná zvisle – povolená jazda priamo."
+    },
+    {
+      "id": "tram-left",
+      "title": "Odbočenie vľavo",
+      "lights": [
+        "tl",
+        "bm"
+      ],
+      "desc": "Svieti horná ľavá a dolná stredná – električka môže odbočiť vľavo."
+    },
+    {
+      "id": "tram-right",
+      "title": "Odbočenie vpravo",
+      "lights": [
+        "tr",
+        "bm"
+      ],
+      "desc": "Svieti horná pravá a dolná stredná – električka môže odbočiť vpravo."
+    }
+  ]
+}

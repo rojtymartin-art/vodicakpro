@@ -1,0 +1,104 @@
+{
+  "finance": [
+    {
+      "id": "pzp-compare",
+      "title": "Porovnanie PZP pre mladých vodičov",
+      "badge": "Partner",
+      "price": "Bezplatné porovnanie",
+      "desc": "Rozdiel v cene PZP pri prvom aute býva aj 150 € ročne. Porovnaj ponuky poisťovní online za 2 minúty.",
+      "image": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=900&q=80&auto=format&fit=crop",
+      "cta": "Porovnať ponuky",
+      "url": "#"
+    },
+    {
+      "id": "vin-check",
+      "title": "Overenie histórie auta podľa VIN",
+      "badge": "Partner",
+      "price": "Od 14,90 €",
+      "desc": "Skôr než kúpiš prvé jazdené auto, skontroluj reálne kilometre, záznamy o nehodách a exekúcie.",
+      "image": "https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=900&q=80&auto=format&fit=crop",
+      "cta": "Overiť VIN číslo",
+      "url": "#"
+    }
+  ],
+  "gear": [
+    {
+      "id": "mandatory-kit",
+      "title": "Kompletná povinná výbava (SR)",
+      "badge": "Partner",
+      "price": "cca 22 €",
+      "desc": "Praktická taška do kufra: autolekárnička, reflexná vesta, výstražný trojuholník a ťažné lano.",
+      "image": "https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?w=900&q=80&auto=format&fit=crop",
+      "cta": "Pozrieť v obchode",
+      "url": "#"
+    },
+    {
+      "id": "dashcam",
+      "title": "Autokamera (Full HD / 2K Dashcam)",
+      "badge": "Partner",
+      "price": "Od 59 €",
+      "desc": "Istota pri spornej nehode alebo škodovej udalosti. Automatické nahrávanie v slučke a nočný režim.",
+      "image": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900&q=80&auto=format&fit=crop",
+      "cta": "Pozrieť odporúčanie",
+      "url": "#"
+    },
+    {
+      "id": "phone-mount",
+      "title": "Magnetický držiak na mobil",
+      "badge": "Partner",
+      "price": "cca 15 €",
+      "desc": "Bezpečné uchytenie telefónu do mriežky ventilácie alebo na palubovku – bez zakrývania výhľadu.",
+      "image": "https://images.unsplash.com/photo-1526738549149-8e07eca6c147?w=900&q=80&auto=format&fit=crop",
+      "cta": "Pozrieť v obchode",
+      "url": "#"
+    },
+    {
+      "id": "compressor",
+      "title": "Prenosný kompresor + booster",
+      "badge": "Partner",
+      "price": "cca 49 €",
+      "desc": "Kompaktná záchrana v zime – dofúka pneumatiku a naštartuje vybitú batériu bez druhého auta.",
+      "image": "https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=900&q=80&auto=format&fit=crop",
+      "cta": "Pozrieť v obchode",
+      "url": "#"
+    }
+  ],
+  "guides": [
+    {
+      "id": "pdf-intersections",
+      "title": "Križovatky bez stresu (PDF)",
+      "pages": "28 strán",
+      "price": "4,90 €",
+      "desc": "Prehľadné vysvetlenie pravidla pravej ruky, lomených hlavných ciest, električiek a najčastejších chytákov na skúške.",
+      "highlights": [
+        "Pravidlo 3 krokov pri každej križovatke",
+        "20 najčastejších situácií krok za krokom",
+        "Pripravené na čítanie v mobile aj tlač"
+      ]
+    },
+    {
+      "id": "pdf-signs",
+      "title": "Všetky dopravné značky do vrecka",
+      "pages": "34 strán",
+      "price": "3,90 €",
+      "desc": "Rýchly vizuálny ťahák slovenských značiek rozdelený podľa skupín, ideálny na opakovanie pred testom.",
+      "highlights": [
+        "Čisté farebné ikony a označenia",
+        "Rozdiely medzi značkami, ktoré sa pletú",
+        "Prehľad pokynov policajta"
+      ]
+    },
+    {
+      "id": "pdf-first-month",
+      "title": "Checklist: Prvý mesiac za volantom",
+      "pages": "18 strán",
+      "price": "2,90 €",
+      "desc": "Praktický sprievodca po získaní vodičáku: prvé tankovanie, parkovanie, diaľnica a kúpa prvého auta.",
+      "highlights": [
+        "Postup pri škodovej udalosti a nehode",
+        "Kontrolný zoznam pri kúpe jazdenky",
+        "Tipy na zníženie stresu v premávke"
+      ]
+    }
+  ]
+}

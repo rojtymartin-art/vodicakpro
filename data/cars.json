@@ -1,0 +1,265 @@
+[
+  {
+    "id": "skoda-octavia",
+    "name": "Škoda Octavia",
+    "generation": "III / IV (2017–2024)",
+    "category": "prve",
+    "categoryLabel": "Ideálne prvé auto",
+    "fuel": "Benzín / Nafta",
+    "power": "81–110 kW (110–150 k)",
+    "consumption": "4,5 – 5,8 l / 100 km",
+    "transmission": "6° manuál / DSG",
+    "priceRange": "11 000 – 19 500 €",
+    "trunk": "600 l",
+    "assists": [
+      "ABS",
+      "ESP",
+      "Front Assist (AEB)",
+      "Parkovacie senzory",
+      "Tempomat"
+    ],
+    "beginnerScore": 9.2,
+    "image": "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=1000&q=80&auto=format&fit=crop",
+    "summary": "Slovenská klasika s obrovským kufrom, lacnými dielmi a servisom v každom meste.",
+    "whyBeginner": "Mäkká spojka, prehľadná palubná doska bez zbytočných zložitostí a predvídateľné jazdné vlastnosti. Veľa kurzov prebieha priamo na koncerne VW, takže prechod je okamžitý.",
+    "pros": [
+      "Dostupný a lacný servis na každom rohu",
+      "Výborná ponuka jazdeniek a držanie ceny",
+      "Priestranný interiér a 600 l kufor"
+    ],
+    "cons": [
+      "Väčšia dĺžka pri pozdĺžnom parkovaní v centre",
+      "Vyššie riziko stočených kilometrov pri firemných kusoch"
+    ]
+  },
+  {
+    "id": "vw-golf",
+    "name": "Volkswagen Golf",
+    "generation": "VII / VIII (2016–2024)",
+    "category": "prve",
+    "categoryLabel": "Ideálne prvé auto",
+    "fuel": "Benzín / Hybrid",
+    "power": "81–110 kW (110–150 k)",
+    "consumption": "4,8 – 5,9 l / 100 km",
+    "transmission": "6° manuál / DSG",
+    "priceRange": "10 500 – 20 000 €",
+    "trunk": "380 l",
+    "assists": [
+      "ABS",
+      "ESP",
+      "Lane Assist",
+      "Autohold",
+      "AEB"
+    ],
+    "beginnerScore": 9.5,
+    "image": "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=1000&q=80&auto=format&fit=crop",
+    "summary": "Zlatý štandard nižšej strednej triedy – tichý, stabilný a mimoriadne ľahko ovládateľný.",
+    "whyBeginner": "Kompaktné rozmery na parkovanie, no dospelá stabilita na diaľnici. Funkcia AutoHold podrží auto v kopci, čo ušetrí nervy pri prvých rozjazdoch.",
+    "pros": [
+      "Výborná ergonómia a kvalita spracovania",
+      "Istý podvozok aj na mokrej vozovke",
+      "Kompaktná dĺžka do mesta"
+    ],
+    "cons": [
+      "O niečo vyššia obstarávacia cena oproti i30 či Fabii",
+      "Golf VIII má viac dotykového ovládania"
+    ]
+  },
+  {
+    "id": "toyota-yaris",
+    "name": "Toyota Yaris Hybrid",
+    "generation": "IV (2020–2025)",
+    "category": "mestske",
+    "categoryLabel": "Mestské",
+    "fuel": "Full Hybrid",
+    "power": "85 kW (116 k)",
+    "consumption": "3,8 – 4,3 l / 100 km",
+    "transmission": "e-CVT automat",
+    "priceRange": "13 500 – 19 500 €",
+    "trunk": "286 l",
+    "assists": [
+      "Toyota Safety Sense",
+      "Adaptívny tempomat",
+      "Čítanie značiek",
+      "AEB",
+      "Kamera"
+    ],
+    "beginnerScore": 9.4,
+    "image": "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=1000&q=80&auto=format&fit=crop",
+    "summary": "Kráľ mestských ulíc s minimálnou spotrebou, automatom a legendárnou spoľahlivosťou.",
+    "whyBeginner": "V meste sa pohybuje až polovicu času potichu na elektrinu bez potreby nabíjania zo zásuvky. Automatická prevodovka e-CVT umožňuje plne sa sústrediť na dopravu a značky.",
+    "pros": [
+      "Reálna spotreba okolo 4 l/100 km v meste",
+      "Extrémne spoľahlivý hybridný pohon",
+      "Malý polomer otáčania"
+    ],
+    "cons": [
+      "Menší batožinový priestor na dlhé dovolenky",
+      "Vyšší hluk motora pri prudkom zrýchlení na diaľnici"
+    ]
+  },
+  {
+    "id": "tesla-model-3",
+    "name": "Tesla Model 3",
+    "generation": "RWD / Long Range (2020–2025)",
+    "category": "elektro",
+    "categoryLabel": "Elektro",
+    "fuel": "Elektromobil",
+    "power": "208–366 kW (283–498 k)",
+    "consumption": "13,5 – 16,0 kWh / 100 km",
+    "transmission": "1° automat",
+    "priceRange": "21 000 – 36 000 €",
+    "trunk": "594 l + 88 l frunk",
+    "assists": [
+      "Autopilot",
+      "360° kamery",
+      "Sentry Mode",
+      "AEB",
+      "Mŕtvy uhol"
+    ],
+    "beginnerScore": 8.0,
+    "image": "https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=1000&q=80&auto=format&fit=crop",
+    "summary": "Technologický elektromobil s nízkymi nákladmi na kilometer a reálnym dojazdom 400+ km.",
+    "whyBeginner": "Jazda jedným pedálom (rekuperácia) a kamery na všetky strany zjednodušujú parkovanie. Pri silnom zrýchlení je však dobré začínať v režime Chill.",
+    "pros": [
+      "Veľmi nízke náklady na domáce nabíjanie",
+      "Okamžitý prehľad cez kamery a vizualizáciu",
+      "Minimálna pravidelná údržba"
+    ],
+    "cons": [
+      "Vysoký výkon si vyžaduje rešpekt začiatočníka",
+      "Vyššia cena PZP/havarijného poistenia a opráv karosérie"
+    ]
+  },
+  {
+    "id": "hyundai-i30",
+    "name": "Hyundai i30",
+    "generation": "PD (2018–2024)",
+    "category": "prve",
+    "categoryLabel": "Ideálne prvé auto",
+    "fuel": "Benzín / MHEV",
+    "power": "81–118 kW (110–160 k)",
+    "consumption": "5,2 – 6,2 l / 100 km",
+    "transmission": "6° manuál / 7° DCT",
+    "priceRange": "9 800 – 17 500 €",
+    "trunk": "395 l",
+    "assists": [
+      "ABS",
+      "ESP",
+      "LKA (udržiavanie v pruhu)",
+      "FCA",
+      "Zadná kamera"
+    ],
+    "beginnerScore": 9.3,
+    "image": "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?w=1000&q=80&auto=format&fit=crop",
+    "summary": "Rozumný pomer ceny, výbavy a jednoduchej techniky s fyzickými tlačidlami.",
+    "whyBeginner": "Neohuruje výstrelkami, ale všetko funguje logicky. Atmosférický motor 1.5 DPi je bez turba, čo z neho robí odolného parťáka na krátke trasy do školy či práce.",
+    "pros": [
+      "Výborná cena a bohatá základná výbava",
+      "Prehľadné fyzické tlačidlá klimatizácie",
+      "Jednoduchý a spoľahlivý motor 1.5 DPi"
+    ],
+    "cons": [
+      "Menej dynamiky pri základnom motore bez turba",
+      "O niečo tvrdší podvozok na rozbitých cestách"
+    ]
+  },
+  {
+    "id": "mazda-3",
+    "name": "Mazda 3",
+    "generation": "BP (2019–2024)",
+    "category": "klasika",
+    "categoryLabel": "Štýl a komfort",
+    "fuel": "Benzín (Skyactiv)",
+    "power": "90–137 kW (122–186 k)",
+    "consumption": "5,4 – 6,3 l / 100 km",
+    "transmission": "6° manuál / 6° automat",
+    "priceRange": "13 500 – 21 500 €",
+    "trunk": "358 l",
+    "assists": [
+      "Head-Up displej",
+      "Mŕtvy uhol",
+      "Adaptívny tempomat",
+      "360° kamera"
+    ],
+    "beginnerScore": 8.6,
+    "image": "https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=1000&q=80&auto=format&fit=crop",
+    "summary": "Prémiovo pôsobiaci interiér, presná manuálna prevodovka a atmosférický dvojlitrový motor.",
+    "whyBeginner": "Head-Up displej premieta rýchlosť a značky priamo na čelné sklo, takže oči zostávajú na ceste. Jedna z najpresnejších manuálnych prevodoviek na trhu.",
+    "pros": [
+      "Nadštandardne tichý a kvalitný interiér",
+      "Head-Up displej už v základe",
+      "Krásny dizajn a presné radenie"
+    ],
+    "cons": [
+      "Horší výhľad šikmo dozadu (hatchback)",
+      "Menší priestor na zadných sedadlách"
+    ]
+  },
+  {
+    "id": "dacia-sandero",
+    "name": "Dacia Sandero",
+    "generation": "III (2021–2025)",
+    "category": "mestske",
+    "categoryLabel": "Mestské",
+    "fuel": "Benzín / LPG",
+    "power": "49–74 kW (67–100 k)",
+    "consumption": "5,3 l benzín / 6,9 l LPG",
+    "transmission": "5° / 6° manuál",
+    "priceRange": "8 500 – 13 500 €",
+    "trunk": "328 l",
+    "assists": [
+      "ABS",
+      "ESP",
+      "AEB (núdzové brzdenie)",
+      "LED stretávacie svetlá",
+      "Asistent do kopca"
+    ],
+    "beginnerScore": 8.9,
+    "image": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=1000&q=80&auto=format&fit=crop",
+    "summary": "Najdostupnejšie moderné auto na prvé kilometre s nízkym PZP a továrenským LPG.",
+    "whyBeginner": "Ak nechceš kupovať 12-ročné auto s neistou históriou, novšie Sandero ponúkne moderný základ za zlomok ceny. Verzia na LPG výrazne šetrí rozpočet študenta.",
+    "pros": [
+      "Nízka cena, lacné diely aj poistenie",
+      "Veľmi lacná prevádzka pri verzii ECO-G (LPG)",
+      "Odolný podvozok vhodný na slovenské cesty"
+    ],
+    "cons": [
+      "Slabšie odhlučnenie pri diaľničnej rýchlosti",
+      "Menej pokročilých asistentov v nižších výbavách"
+    ]
+  },
+  {
+    "id": "bmw-3",
+    "name": "BMW radu 3",
+    "generation": "G20 (2019–2024)",
+    "category": "klasika",
+    "categoryLabel": "Štýl a komfort",
+    "fuel": "Benzín / Nafta / PHEV",
+    "power": "110–190 kW (150–258 k)",
+    "consumption": "4,9 – 6,8 l / 100 km",
+    "transmission": "8° automat ZF",
+    "priceRange": "20 500 – 34 000 €",
+    "trunk": "480 l",
+    "assists": [
+      "Driving Assistant",
+      "Parkovací asistent",
+      "LED svetlomety",
+      "DSC",
+      "AEB"
+    ],
+    "beginnerScore": 7.6,
+    "image": "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=1000&q=80&auto=format&fit=crop",
+    "summary": "Presné riadenie, špičková 8-stupňová prevodovka a istota na dlhých trasách.",
+    "whyBeginner": "Pre rozvážneho vodiča s rozpočtom ponúka skvelú pasívnu bezpečnosť a špičkové svetlá. Zadný náhon však na mokre a snehu vyžaduje jemnú prácu s plynom.",
+    "pros": [
+      "Špičkové jazdné vlastnosti a svetlá",
+      "Kultivovaný 8-stupňový automat",
+      "Vysoká úroveň pasívnej bezpečnosti"
+    ],
+    "cons": [
+      "Vyššie ceny servisu, pneumatík aj poistenia",
+      "Zadný náhon je citlivejší na klzkej vozovke"
+    ]
+  }
+]

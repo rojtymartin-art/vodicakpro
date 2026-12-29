@@ -1,0 +1,146 @@
+[
+  {
+    "id": "stop",
+    "code": "202",
+    "name": "Stoj, daj prednosť v jazde",
+    "category": "prednost",
+    "catLabel": "Prednosť v jazde",
+    "desc": "Prikazuje úplne zastaviť vozidlo a dať prednosť všetkým vozidlám na hlavnej ceste.",
+    "tip": "Zastav tak, aby si mal dostatočný rozhľad. Kolesá sa musia naozaj prestať točiť."
+  },
+  {
+    "id": "yield",
+    "code": "201",
+    "name": "Daj prednosť v jazde",
+    "category": "prednost",
+    "catLabel": "Prednosť v jazde",
+    "desc": "Ukladá povinnosť dať prednosť vozidlám prichádzajúcim po hlavnej ceste alebo v kruhovom objazde.",
+    "tip": "Nemusíš povinne zastaviť, ak vidíš, že je cesta voľná – stačí spomaliť a byť pripravený zastať."
+  },
+  {
+    "id": "main-road",
+    "code": "203",
+    "name": "Hlavná cesta",
+    "category": "prednost",
+    "catLabel": "Prednosť v jazde",
+    "desc": "Označuje hlavnú cestu a informuje, že na najbližšej križovatke máš prednosť pred vozidlami z vedľajších ciest.",
+    "tip": "Aj na hlavnej ceste dávaj prednosť električke pri odbočovaní a sleduj prípadnú dodatkovú tabuľku."
+  },
+  {
+    "id": "main-end",
+    "code": "204",
+    "name": "Koniec hlavnej cesty",
+    "category": "prednost",
+    "catLabel": "Prednosť v jazde",
+    "desc": "Informuje, že hlavná cesta končí a na ďalšej križovatke už nemusíš mať prednosť.",
+    "tip": "Hneď po nej zvyčajne nasleduje Daj prednosť, STOP alebo rovnocenná križovatka."
+  },
+  {
+    "id": "no-entry",
+    "code": "221",
+    "name": "Zákaz vjazdu (jednosmerka)",
+    "category": "zakazove",
+    "catLabel": "Zákazové",
+    "desc": "Zakazuje vjazd do úseku cesty v tomto smere (typicky na konci jednosmernej ulice).",
+    "tip": "Červený kruh s bielym vodorovným pruhom znamená jednosmerku v protismere."
+  },
+  {
+    "id": "no-all",
+    "code": "220",
+    "name": "Zákaz vjazdu všetkých vozidiel",
+    "category": "zakazove",
+    "catLabel": "Zákazové",
+    "desc": "Zakazuje vjazd motorových aj nemotorových vozidiel v oboch smeroch.",
+    "tip": "Často býva doplnená tabuľkou napr. „Okrem dopravnej obsluhy“."
+  },
+  {
+    "id": "speed-50",
+    "code": "240",
+    "name": "Najvyššia dovolená rýchlosť 50",
+    "category": "zakazove",
+    "catLabel": "Zákazové",
+    "desc": "Zakazuje prekročiť rýchlosť 50 km/h od miesta umiestnenia značky.",
+    "tip": "Platnosť končí značkou ukončenia obmedzenia, najbližšou križovatkou alebo koncom obce."
+  },
+  {
+    "id": "no-overtake",
+    "code": "236",
+    "name": "Zákaz predchádzania",
+    "category": "zakazove",
+    "catLabel": "Zákazové",
+    "desc": "Zakazuje predchádzať motorové vozidlá vľavo.",
+    "tip": "Bicykel či motocykel bez postranného vozíka možno pri dodržaní odstupu predchádzať."
+  },
+  {
+    "id": "no-stop",
+    "code": "270",
+    "name": "Zákaz zastavenia",
+    "category": "zakazove",
+    "catLabel": "Zákazové",
+    "desc": "Zakazuje zastavenie aj státie – nesmieš tu ani na sekundu vyložiť pasažiera.",
+    "tip": "Dve prekrížené čiary = prísnejší zákaz (ani zastaviť, ani stáť)."
+  },
+  {
+    "id": "no-park",
+    "code": "271",
+    "name": "Zákaz státia",
+    "category": "zakazove",
+    "catLabel": "Zákazové",
+    "desc": "Zakazuje státie, no dovoľuje krátke zastavenie na nevyhnutný čas (nastúpenie/vystúpenie).",
+    "tip": "Jedna šikmá čiara = menej prísny zákaz. Nesmieš však obmedziť ostatných."
+  },
+  {
+    "id": "warn-crosswalk",
+    "code": "131",
+    "name": "Priechod pre chodcov",
+    "category": "vystrazne",
+    "catLabel": "Výstražné",
+    "desc": "Upozorňuje vopred na priechod pre chodcov, ktorý nemusí byť z diaľky dobre viditeľný.",
+    "tip": "Zlož nohu z plynu a sleduj chodníky po oboch stranách."
+  },
+  {
+    "id": "warn-children",
+    "code": "132",
+    "name": "Deti",
+    "category": "vystrazne",
+    "catLabel": "Výstražné",
+    "desc": "Upozorňuje na miesto v blízkosti školy, ihriska alebo škôlky.",
+    "tip": "Deti nevedia presne odhadnúť rýchlosť auta a môžu vybehnúť spoza zaparkovaného vozidla."
+  },
+  {
+    "id": "warn-slippery",
+    "code": "114",
+    "name": "Nebezpečenstvo šmyku",
+    "category": "vystrazne",
+    "catLabel": "Výstražné",
+    "desc": "Upozorňuje na úsek vozovky, kde sa vozidlo môže ľahko dostať do šmyku.",
+    "tip": "Spomaľ ešte pred úsekom, nebrzdi prudko a nerob trhavé pohyby volantom."
+  },
+  {
+    "id": "warn-equal",
+    "code": "140",
+    "name": "Križovatka",
+    "category": "vystrazne",
+    "catLabel": "Výstražné",
+    "desc": "Upozorňuje na križovatku, kde nie je prednosť upravená značkami – platí pravidlo pravej ruky.",
+    "tip": "Vždy si over, či sprava neprichádza vozidlo."
+  },
+  {
+    "id": "mand-roundabout",
+    "code": "206",
+    "name": "Kruhový objazd",
+    "category": "prikazove",
+    "catLabel": "Príkazové",
+    "desc": "Prikazuje jazdu po kruhovom objazde v smere šípok (proti smeru hodinových ručičiek).",
+    "tip": "Prednosť vozidiel v kruhu určuje až sprievodná značka Daj prednosť alebo STOP."
+  },
+  {
+    "id": "info-oneway",
+    "code": "301",
+    "name": "Jednosmerná cesta",
+    "category": "informativne",
+    "catLabel": "Informatívne",
+    "desc": "Označuje cestu s premávkou povolenou len v smere šípky.",
+    "tip": "Pri odbočovaní vľavo sa zaraď až k ľavému okraju vozovky."
+  }
+]

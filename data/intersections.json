@@ -1,0 +1,237 @@
+[
+  {
+    "id": "int-equal",
+    "title": "Rovnocenná križovatka",
+    "difficulty": "Základ",
+    "summary": "Žiadne značky ani semafory. Kto prejde ako prvý?",
+    "rule": "Na neoznačenej križovatke platí pravidlo pravej ruky – prednosť má vždy vozidlo prichádzajúce sprava.",
+    "signs": [],
+    "cars": [
+      {
+        "id": "A",
+        "label": "Modré (A)",
+        "color": "#3b82f6",
+        "from": "south",
+        "to": "north",
+        "order": 2
+      },
+      {
+        "id": "B",
+        "label": "Zelené (B)",
+        "color": "#10b981",
+        "from": "east",
+        "to": "west",
+        "order": 1
+      },
+      {
+        "id": "C",
+        "label": "Jantárové (C)",
+        "color": "#f59e0b",
+        "from": "west",
+        "to": "east",
+        "order": 3
+      }
+    ],
+    "steps": [
+      {
+        "car": "B",
+        "text": "1. Zelené auto (B) ide ako prvé – po svojej pravej ruke (zo severu) nemá žiadne vozidlo."
+      },
+      {
+        "car": "A",
+        "text": "2. Modré auto (A) pustilo zelené sprava a teraz má pravú stranu voľnú."
+      },
+      {
+        "car": "C",
+        "text": "3. Jantárové auto (C) prejde ako posledné, pretože dávalo prednosť modrému sprava."
+      }
+    ]
+  },
+  {
+    "id": "int-main-side",
+    "title": "Hlavná a vedľajšia cesta",
+    "difficulty": "Základ",
+    "summary": "Hlavná cesta vedie rovno v smere západ–východ.",
+    "rule": "Vozidlá na hlavnej majú prednosť pred vedľajšou. Auto odbočujúce vľavo pustí protiidúce idúce rovno.",
+    "signs": [
+      {
+        "pos": "east",
+        "type": "main"
+      },
+      {
+        "pos": "west",
+        "type": "main"
+      },
+      {
+        "pos": "south",
+        "type": "yield"
+      }
+    ],
+    "cars": [
+      {
+        "id": "A",
+        "label": "Modré (A)",
+        "color": "#3b82f6",
+        "from": "west",
+        "to": "north",
+        "order": 2,
+        "turn": "left"
+      },
+      {
+        "id": "B",
+        "label": "Zelené (B)",
+        "color": "#10b981",
+        "from": "east",
+        "to": "west",
+        "order": 1
+      },
+      {
+        "id": "C",
+        "label": "Červené (C)",
+        "color": "#ef4444",
+        "from": "south",
+        "to": "north",
+        "order": 3
+      }
+    ],
+    "steps": [
+      {
+        "car": "B",
+        "text": "1. Zelené auto (B) je na hlavnej a ide rovno – má prednosť pred protiidúcim odbočujúcim vľavo."
+      },
+      {
+        "car": "A",
+        "text": "2. Modré auto (A) je tiež na hlavnej, počká na zelené a potom odbočí vľavo."
+      },
+      {
+        "car": "C",
+        "text": "3. Červené auto (C) stojí na vedľajšej ceste (Daj prednosť) a prejde posledné."
+      }
+    ]
+  },
+  {
+    "id": "int-bend-main",
+    "title": "Lomená hlavná cesta",
+    "difficulty": "Stredná",
+    "summary": "Hlavná cesta odbočuje z juhu doprava na východ.",
+    "rule": "Pri lomenej hlavnej ceste majú prednosť autá na nej – a medzi sebou si dávajú prednosť podľa pravidla pravej ruky.",
+    "signs": [
+      {
+        "pos": "south",
+        "type": "main"
+      },
+      {
+        "pos": "east",
+        "type": "main"
+      },
+      {
+        "pos": "north",
+        "type": "stop"
+      }
+    ],
+    "bendMain": "south-east",
+    "cars": [
+      {
+        "id": "A",
+        "label": "Zelené (A)",
+        "color": "#10b981",
+        "from": "east",
+        "to": "west",
+        "order": 1
+      },
+      {
+        "id": "B",
+        "label": "Modré (B)",
+        "color": "#3b82f6",
+        "from": "south",
+        "to": "north",
+        "order": 2
+      },
+      {
+        "id": "C",
+        "label": "Červené (C)",
+        "color": "#ef4444",
+        "from": "north",
+        "to": "south",
+        "order": 3
+      }
+    ],
+    "steps": [
+      {
+        "car": "A",
+        "text": "1. Zelené (A) aj modré (B) sú na hlavnej. Zelené prichádza sprava od modrého, preto ide prvé."
+      },
+      {
+        "car": "B",
+        "text": "2. Modré auto (B) opúšťa hlavnú rovno, no pred červeným má stále prednosť."
+      },
+      {
+        "car": "C",
+        "text": "3. Červené auto (C) stojí na STOPke (vedľajšia), zastaví a prejde posledné."
+      }
+    ]
+  },
+  {
+    "id": "int-left-turn",
+    "title": "Odbočovanie vľavo vs. rovno",
+    "difficulty": "Stredná",
+    "summary": "Obe protiidúce autá sú na hlavnej, tretie prichádza z vedľajšej.",
+    "rule": "Odbočujúci vľavo dáva prednosť protiidúcim vozidlám idúcim rovno aj odbočujúcim vpravo.",
+    "signs": [
+      {
+        "pos": "south",
+        "type": "main"
+      },
+      {
+        "pos": "north",
+        "type": "main"
+      },
+      {
+        "pos": "east",
+        "type": "yield"
+      }
+    ],
+    "cars": [
+      {
+        "id": "A",
+        "label": "Zelené (A)",
+        "color": "#10b981",
+        "from": "north",
+        "to": "south",
+        "order": 1
+      },
+      {
+        "id": "B",
+        "label": "Modré (B)",
+        "color": "#3b82f6",
+        "from": "south",
+        "to": "west",
+        "order": 2,
+        "turn": "left"
+      },
+      {
+        "id": "C",
+        "label": "Jantárové (C)",
+        "color": "#f59e0b",
+        "from": "east",
+        "to": "north",
+        "order": 3,
+        "turn": "right"
+      }
+    ],
+    "steps": [
+      {
+        "car": "A",
+        "text": "1. Zelené auto (A) je na hlavnej a ide rovno – má absolútnu prednosť."
+      },
+      {
+        "car": "B",
+        "text": "2. Modré auto (B) na hlavnej počká na zelené a potom bezpečne odbočí vľavo."
+      },
+      {
+        "car": "C",
+        "text": "3. Jantárové auto (C) na vedľajšej pustí autá z hlavnej a odbočí vpravo."
+      }
+    ]
+  }
+]

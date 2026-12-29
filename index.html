@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="sk" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VodičákPro – Moderná príprava na vodičák</title>
+  <meta name="description" content="Sprav vodičák na prvý pokus. Dopravné značky, kontrolky, animované križovatky, simulátor skúšky MV SR, prehľad áut a kalkulačky." />
+  <meta name="theme-color" content="#090b10" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/motion.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#domov" class="brand" aria-label="VodičákPro domov">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span class="brand-text">Vodičák<span>Pro</span></span>
+        <span class="pro-pill hidden" id="header-pro-badge">PRO</span>
+      </a>
+
+      <nav class="desktop-nav" id="desktop-nav" aria-label="Hlavná navigácia"></nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Prepnúť svetlý a tmavý režim" title="Prepnúť režim"></button>
+        <a href="#profil" class="btn btn-ghost btn-sm hide-mobile" id="header-profile-btn">Profil</a>
+        <a href="#testy" class="btn btn-primary btn-sm hide-mobile">Spustiť testy</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-main" class="app-main" tabindex="-1">
+    <div class="container loading-state">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Načítavam VodičákPro…</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">V</span>
+          <span class="brand-text">Vodičák<span>Pro</span></span>
+        </div>
+        <p class="muted footer-note">
+          VodičákPro je nezávislá vzdelávacia platforma pre budúcich a čerstvých vodičov. Nie je oficiálnou aplikáciou Ministerstva vnútra SR.
+        </p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>Aplikácia</h4>
+          <a href="#domov">Domov</a>
+          <a href="#akademia">Akadémia</a>
+          <a href="#garaz">Garáž</a>
+          <a href="#testy">Testy</a>
+        </div>
+        <div>
+          <h4>Viac</h4>
+          <a href="#vodic">Pre vodiča</a>
+          <a href="#pro">PRO členstvo</a>
+          <a href="#profil">Môj profil</a>
+        </div>
+        <div>
+          <h4>Informácie</h4>
+          <button type="button" class="link-btn" data-legal="gdpr">Ochrana súkromia (GDPR)</button>
+          <button type="button" class="link-btn" data-legal="vop">Obchodné podmienky</button>
+          <button type="button" class="link-btn" data-legal="contact">Kontakt</button>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span class="muted">© <span id="footer-year"></span> VodičákPro. Všetky práva vyhradené.</span>
+      <span class="muted">Pripravené pre mobil aj desktop</span>
+    </div>
+  </footer>
+
+  <!-- Mobilná spodná navigácia -->
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobilná navigácia"></nav>
+
+  <!-- Mobilný drawer (Viac) -->
+  <div class="drawer-backdrop hidden" id="drawer-backdrop"></div>
+  <aside class="mobile-drawer hidden" id="mobile-drawer" aria-label="Ďalšie sekcie">
+    <div class="drawer-handle"></div>
+    <div class="drawer-head">
+      <strong>Ďalšie sekcie</strong>
+      <button type="button" class="icon-btn" id="drawer-close" aria-label="Zavrieť menu">✕</button>
+    </div>
+    <div class="drawer-links" id="drawer-links"></div>
+  </aside>
+
+  <!-- Univerzálny modal -->
+  <div class="modal-backdrop hidden" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card" id="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-title"></h3>
+        <button type="button" class="icon-btn" id="modal-close" aria-label="Zavrieť okno">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Cookie lišta -->
+  <div class="cookie-bar hidden" id="cookie-bar" role="region" aria-label="Nastavenie súborov cookie">
+    <p>Používame lokálne úložisko prehliadača na uloženie tvojho pokroku, tém a nastavení testov.</p>
+    <div class="cookie-actions">
+      <button type="button" class="btn btn-ghost btn-sm" data-legal="gdpr">Viac info</button>
+      <button type="button" class="btn btn-primary btn-sm" id="cookie-accept">Rozumiem</button>
+    </div>
+  </div>
+
+  <!-- Toast notifikácie -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

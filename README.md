@@ -3,18 +3,22 @@
 Moderná slovenská webová aplikácia na prípravu na vodičský preukaz a sprievodca pre budúcich aj čerstvých vodičov.
 
 ## Hlavné sekcie
-- **Domov:** prehľad pripravenosti, rýchly štart, Otázka dňa.
-- **Akadémia:** atlas dopravných značiek, 3D kartičky, kontrolky na palubnej doske, interaktívne križovatky a checklist pred jazdou.
-- **Garáž:** prehľad reálnych áut pre začiatočníkov, zaujímavosti z premávky a praktické kalkulačky (brzdná dráha, orientačná cena vodičáku).
-- **Testy:** simulátor elektronickej skúšky podľa pravidiel MV SR (40 otázok, 30 min / 45 min, max 100 bodov) pripravený na externú databázu `data/questions.json`.
-- **Pre vodiča:** odporúčaná výbava do prvého auta, poistenie a PDF príručky.
-- **PRO:** rozšírené funkcie, detailné štatistiky a režim bez reklám.
+- **Domov:** prehľad pripravenosti, vizuálny pás áut, denná situácia a Bento prehľad modulov.
+- **Akadémia:** atlas 16 dopravných značiek (3D kartičky, rýchly kvíz), digitálny kokpit so 14 svietiacimi kontrolkami, 4 interaktívne animované križovatky (krok za krokom aj režim Otestuj sa), pokyny policajta a semafory pre električky, checklist pred praktickou jazdou.
+- **Garáž:** 8 reálnych áut s detailnými parametrami, 8 zaujímavostí z premávky a 2 kalkulačky (brzdná dráha a orientačná cena vodičáku sk. B).
+- **Testy:** simulátor elektronickej skúšky podľa pravidiel MV SR (40 otázok, 30 min / 45 min v Dyslexia móde, 1–4 body, hranica 90/100 bodov) s generátorom karty do Stories (PNG 1080×1920).
+- **Pre vodiča:** odporúčaná výbava do prvého auta, poistenie/VIN odkazy a digitálne PDF príručky.
+- **PRO:** cenník, porovnanie výhod, FAQ a aktivácia členstva.
+- **Profil:** skóre pripravenosti, XP, vodičský rank, denná séria (streak), história testov a nastavenia.
 
-## Štruktúra projektu
-- `css/` – dizajnové tokeny, rozloženie, animácie a komponenty
-- `js/` – jadro aplikácie, ukladanie stavu a samostatné moduly v `js/modules/`
-- `data/` – oddelené dátové súbory (JSON) pre jednoduché dopĺňanie obsahu
-- `assets/` – lokálne fotografie (WebP/JPG)
+## Ako doplniť vlastné otázky
+V súbore `data/questions.json` sú 4 ilustračné otázky pre bodové hodnoty 1 až 4. Doplň tam vlastnú databázu v rovnakom formáte (po pridaní 40+ otázok sa odomkne plný rozsah skúšky nanečisto).
 
-## Nasadenie
-Projekt je navrhnutý ako statická aplikácia pre GitHub Pages (`rojtymartin-art/vodicakpro`).
+## Lokálne testovanie
+Keďže aplikácia používa ES moduly (`type="module"`) a `fetch()` na načítanie JSON súborov, neotváraj `index.html` priamo cez `file://`. Použi **GitHub Pages**, rozšírenie **Live Server** vo VS Code alebo príkaz `npx serve .`.
+
+## Testovanie PRO režimu
+V sekcii **PRO** použi kód `PRO2026`. Pred napojením platobnej brány nastav `demoPromoCode` v `js/config.js` na `null`.
+
+## Poznámka
+VodičákPro je nezávislá vzdelávacia platforma a nie je oficiálnou aplikáciou Ministerstva vnútra SR.

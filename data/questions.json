@@ -1,0 +1,64 @@
+[
+  {
+    "id": 1,
+    "category": "Križovatky",
+    "points": 4,
+    "question": "Prichádzaš k neoznačenej rovnocennej križovatke. Z pravej strany ide zelené auto (B), z ľavej jantárové (C). V akom poradí vozidlá prejdú?",
+    "options": [
+      "Najskôr zelené (B), potom tvoje modré (A), nakoniec jantárové (C)",
+      "Najskôr tvoje modré (A), potom zelené (B), nakoniec jantárové (C)",
+      "Najskôr jantárové (C), potom zelené (B), nakoniec tvoje modré (A)"
+    ],
+    "correct": 0,
+    "explanation": "Na rovnocennej križovatke platí pravidlo pravej ruky. Zelené auto (B) má pravú stranu voľnú, ide prvé. Potom prejde modré (A) a nakoniec jantárové (C).",
+    "law": "§ 20 zákona č. 8/2009 Z. z.",
+    "hard": false,
+    "intersectionId": "int-equal"
+  },
+  {
+    "id": 2,
+    "category": "Zásady bezpečnej jazdy",
+    "points": 3,
+    "question": "Počas silného dažďa na diaľnici pocítiš, že volant náhle zľahol a auto stratilo kontakt s vozovkou (aquaplaning). Ako zareaguješ?",
+    "options": [
+      "Prudko zošliapnem brzdu a otočím volant k okraju cesty",
+      "Plynulo uberiem plyn, zošliapnem spojku a držím volant rovno",
+      "Pridám plyn, aby pneumatiky rýchlejšie vytlačili vodu"
+    ],
+    "correct": 1,
+    "explanation": "Prudké brzdenie ani točenie volantom na vode nefunguje a po opätovnom chytení asfaltu by spôsobilo šmyk. Plynulé ubratie plynu a rovný volant bezpečne obnovia priľnavosť.",
+    "law": "§ 16 zákona č. 8/2009 Z. z.",
+    "hard": true
+  },
+  {
+    "id": 3,
+    "category": "Dopravné značky",
+    "points": 2,
+    "question": "Aký je hlavný rozdiel medzi zobrazenou značkou a značkou s jednou šikmou čiarou?",
+    "options": [
+      "Zobrazená značka zakazuje zastavenie aj státie, jedna čiara dovoľuje krátke zastavenie",
+      "Zobrazená značka platí len v noci, jedna čiara celý deň",
+      "Medzi značkami nie je žiadny praktický rozdiel"
+    ],
+    "correct": 0,
+    "explanation": "Značka s dvoma prekríženými čiarami je Zákaz zastavenia – nesmieš ani na chvíľu vyložiť pasažiera. Jedna čiara je Zákaz státia, kde krátke zastavenie možné je.",
+    "law": "Vyhláška č. 30/2020 Z. z.",
+    "hard": false,
+    "signId": "no-stop"
+  },
+  {
+    "id": 4,
+    "category": "Prevádzka a konštrukcia",
+    "points": 1,
+    "question": "Aká je zákonom stanovená minimálna hĺbka hlavných drážok dezénu letnej pneumatiky pre osobné auto (kat. M1)?",
+    "options": [
+      "1,0 mm",
+      "1,6 mm",
+      "3,0 mm"
+    ],
+    "correct": 1,
+    "explanation": "Pre letné pneumatiky je zákonné minimum 1,6 mm (3,0 mm platí pre zimné pneumatiky pri súvislej vrstve snehu, ľadu alebo námrazy).",
+    "law": "Vyhláška č. 134/2018 Z. z.",
+    "hard": false
+  }
+]

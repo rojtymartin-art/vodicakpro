@@ -3,7 +3,6 @@ export const CONFIG = {
   storageKey: 'vodicakpro_state_v3',
   defaultRoute: 'domov',
 
-  // Hlavné sekcie (bez katalógu autoškôl)
   routes: [
     { id: 'domov', label: 'Domov', mobile: true },
     { id: 'akademia', label: 'Akadémia', mobile: true },
@@ -14,7 +13,8 @@ export const CONFIG = {
     { id: 'profil', label: 'Profil', mobile: false }
   ],
 
-  // Oficiálne parametre elektronickej skúšky MV SR
+  heroImage: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1600&q=80&auto=format&fit=crop',
+
   exam: {
     questionCount: 40,
     maxPoints: 100,
@@ -23,10 +23,8 @@ export const CONFIG = {
     dyslexiaMultiplier: 1.5
   },
 
-  // Testovací aktivačný kód (po napojení platobnej brány nastaviť na null)
   demoPromoCode: 'PRO2026',
 
-  // Externé odkazy (doplniť po napojení)
   links: {
     stripeMonthly: '#',
     stripeLifetime: '#',
@@ -34,7 +32,6 @@ export const CONFIG = {
     bugReportEndpoint: ''
   },
 
-  // Vodičské ranky podľa XP
   ranks: [
     { minXp: 0, title: 'Chodec' },
     { minXp: 150, title: 'Žiak' },
